@@ -48,7 +48,7 @@ export default function GrowthVisual() {
           <div
             key={stage}
             className="flex h-14 items-center justify-between rounded-lg px-4 text-[12px] transition-all duration-700 ease-expo"
-            style={{ width: w, background: `rgb(255 255 255 / ${0.08 + i * 0.1})`, transitionDelay: `${i * 120}ms` }}
+            style={{ width: w, background: `rgb(180 24 45 / ${0.1 + i * 0.1})`, transitionDelay: `${i * 120}ms` }}
           >
             <span className="font-medium">{stage}</span>
             <span className="hidden font-mono text-[10px] text-ember-2 sm:inline">{channels}</span>

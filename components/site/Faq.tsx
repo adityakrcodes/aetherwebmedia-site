@@ -1,14 +1,19 @@
 import { IconPlus } from "@tabler/icons-react";
 import { StartProject } from "@/components/ui/Button";
+import { Accent, Label } from "@/components/ui/Section";
 
 /** FAQ as native <details>, so it works without JavaScript. Also emits FAQPage structured data. */
 export default function Faq({
   faqs,
-  heading = "Questions, answered.",
+  heading = (
+    <>
+      Questions, <Accent>answered.</Accent>
+    </>
+  ),
   service,
 }: {
   faqs: { q: string; a: string }[];
-  heading?: string;
+  heading?: React.ReactNode;
   service?: string;
 }) {
   const ld = {
@@ -17,19 +22,16 @@ export default function Faq({
     mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
   return (
-    <section id="faq" aria-labelledby="faq-heading" className="container-x pb-28 md:pb-40">
-      <div className="grid gap-12 lg:grid-cols-12">
+    <section id="faq" aria-labelledby="faq-heading" className="section container-x">
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-10">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
-            <h2
-              id="faq-heading"
-              data-reveal
-              className="text-[clamp(2.2rem,4.6vw,4.25rem)] font-medium leading-[1] tracking-[-0.05em]"
-            >
+            <Label>FAQ</Label>
+            <h2 id="faq-heading" data-reveal className="t-h2 mt-6 max-w-[12ch] text-balance">
               {heading}
             </h2>
-            <p data-reveal className="mt-6 max-w-sm text-ink-2">
-              Still unsure about something? Leave your details and our team will get back to you within 24 hours.
+            <p data-reveal className="t-lead mt-6 max-w-[32ch] text-ink-2">
+              Still unsure? Leave your details and we reply within 24 hours.
             </p>
             <div data-reveal className="mt-8">
               <StartProject service={service} />
@@ -41,17 +43,18 @@ export default function Faq({
             <details
               key={f.q}
               data-reveal
-              style={{ "--d": i } as React.CSSProperties}
+              style={{ "--d": i % 4 } as React.CSSProperties}
               className="group border-b border-line first:border-t"
               open={i === 0}
             >
-              <summary className="flex cursor-pointer items-center justify-between gap-6 py-6 text-lg font-medium tracking-[-0.02em] sm:text-xl">
-                {f.q}
-                <span className="grid size-9 shrink-0 place-items-center rounded-full ring-1 ring-line transition-transform duration-300 ease-expo group-open:rotate-45">
+              <summary className="grid cursor-pointer grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-7">
+                <span className="t-label text-ink-3">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-display text-[clamp(1.2rem,1.05rem+0.5vw,1.5rem)] font-normal leading-snug tracking-[-0.01em]">{f.q}</span>
+                <span className="grid size-9 shrink-0 place-items-center rounded-full ring-1 ring-line transition-[rotate,background-color,color] duration-300 ease-expo group-open:rotate-45 group-open:bg-accent group-open:text-white group-open:ring-transparent">
                   <IconPlus size={16} stroke={1.75} />
                 </span>
               </summary>
-              <p className="max-w-xl pb-7 leading-relaxed text-ink-2">{f.a}</p>
+              <p className="max-w-[56ch] pb-8 pl-14 leading-relaxed text-ink-2">{f.a}</p>
             </details>
           ))}
         </div>

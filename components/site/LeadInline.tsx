@@ -24,7 +24,7 @@ export default function LeadInline({ service, className }: { service?: string; c
   const showChat = wantsChat(ready) && view === "agentic" && !touched;
 
   const classic = (
-    <div className={cn("relative rounded-card bg-furnace/95 p-6 ring-1 ring-inset ring-ember-line sm:p-8 lg:p-10", className)}>
+    <div className={cn("glass-strong relative rounded-card p-6 sm:p-8 lg:p-10", className)}>
       {canSwitch && (
         <div className="absolute right-3 top-3 sm:right-5 sm:top-5">
           <ModeSwitch
@@ -48,7 +48,7 @@ export default function LeadInline({ service, className }: { service?: string; c
     <ChatBoundary fallback={classic}>
       <div
         className={cn(
-          "chat-msg h-[min(40rem,calc(100dvh-6rem))] overflow-hidden rounded-card bg-furnace/95 ring-1 ring-inset ring-ember-line",
+          "glass-strong chat-msg h-[min(40rem,calc(100dvh-6rem))] overflow-hidden rounded-card",
           className,
         )}
       >

@@ -2,7 +2,6 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { IconAlertCircle, IconCheck } from "@tabler/icons-react";
-import { EmberPill } from "@/components/brand/Mark";
 import { leadForm, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -16,10 +15,10 @@ const fields = [
 ] as const;
 
 const input =
-  "mt-2 h-12 w-full rounded-full bg-furnace-2 px-5 text-ember ring-1 ring-inset ring-ember-line transition-shadow duration-200 hover:ring-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-ember aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-ember/70";
+  "mt-2 h-12 w-full rounded-full bg-white/75 px-5 text-ember ring-1 ring-inset ring-ember-line transition-shadow duration-200 hover:ring-ink/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-ember aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-ember/70";
 
 const chip =
-  "group/chip inline-flex h-10 cursor-pointer select-none items-center gap-1.5 rounded-full px-4 text-sm text-ember-2 ring-1 ring-inset ring-ember-line transition-colors duration-200 hover:text-ember hover:ring-white/25 has-checked:bg-ember has-checked:text-furnace has-checked:ring-ember has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ember";
+  "group/chip inline-flex h-10 cursor-pointer select-none items-center gap-1.5 rounded-full px-4 text-sm text-ember-2 ring-1 ring-inset ring-ember-line transition-colors duration-200 hover:text-ember hover:ring-ink/20 has-checked:bg-ember has-checked:text-furnace has-checked:ring-ember has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ember";
 
 /**
  * The enquiry form, for dark stages. Posts JSON to the workspace and shows its field errors in place.
@@ -130,7 +129,7 @@ export default function LeadForm({
         <span className="grid size-12 place-items-center rounded-full bg-ember text-furnace">
           <IconCheck size={22} stroke={2.25} aria-hidden />
         </span>
-        <h3 ref={doneRef} tabIndex={-1} className="mt-6 text-2xl font-medium tracking-[-0.035em] focus:outline-none sm:text-3xl">
+        <h3 ref={doneRef} tabIndex={-1} className="font-display mt-6 text-2xl font-normal tracking-[-0.02em] focus:outline-none sm:text-3xl">
           Enquiry sent.
         </h3>
         <p className="mt-3 max-w-md leading-relaxed text-ember-2">{leadForm.success}</p>
@@ -138,7 +137,7 @@ export default function LeadForm({
           <button
             type="button"
             onClick={onDone}
-            className="mt-8 inline-flex h-12 items-center rounded-full px-6 font-medium ring-1 ring-inset ring-ember-line transition-colors hover:bg-white/8"
+            className="mt-8 inline-flex h-12 items-center rounded-full px-6 font-medium ring-1 ring-inset ring-ember-line transition-colors hover:bg-ink/5"
           >
             Close
           </button>
@@ -234,12 +233,8 @@ export default function LeadForm({
             <button
               type="submit"
               disabled={status === "sending"}
-              className="group inline-flex h-12 items-center gap-3 self-start whitespace-nowrap rounded-full bg-ember pl-1.5 pr-6 text-[0.95rem] font-medium text-furnace transition-[transform,background-color] duration-300 ease-expo hover:bg-white active:scale-[0.98] disabled:cursor-wait sm:self-auto"
+              className="group inline-flex h-12 items-center gap-3 self-start whitespace-nowrap rounded-full bg-ink px-7 font-wide text-[0.72rem] font-medium uppercase tracking-[0.16em] text-white shadow-[0_10px_30px_-14px_rgb(24_26_47/0.6)] transition-[transform,box-shadow,background-color] duration-300 ease-expo hover:-translate-y-0.5 hover:bg-accent hover:shadow-[0_18px_40px_-14px_rgb(180_24_45/0.6)] active:scale-[0.98] disabled:cursor-wait sm:self-auto"
             >
-              <span className="text-[2.35rem] leading-none transition-transform duration-500 ease-expo group-hover:scale-110">
-                {/* The streaks run while sending, as the progress indicator. */}
-                <EmberPill still={status !== "sending"} />
-              </span>
               {status === "sending" ? "Sending…" : leadForm.submitLabel}
             </button>
             <p className="text-sm text-ember-3">We reply within 24 hours.</p>

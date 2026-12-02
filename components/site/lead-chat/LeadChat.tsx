@@ -75,20 +75,20 @@ const lastIdOf = (messages: ChatMessage[], kind: ChatMessage["kind"]) => {
 
 const ring = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember";
 const solidBtn = cn(
-  "inline-flex h-10 items-center rounded-full bg-ember px-5 text-sm font-medium text-furnace transition-[transform,background-color] duration-300 ease-expo hover:bg-white active:scale-[0.97]",
+  "inline-flex h-10 items-center rounded-full bg-ember px-5 text-sm font-medium text-white transition-[transform,background-color] duration-300 ease-expo hover:bg-ink-2 active:scale-[0.97]",
   ring,
 );
 const ghostBtn = cn(
-  "inline-flex h-10 items-center rounded-full px-5 text-sm font-medium text-ember ring-1 ring-inset ring-ember-line transition-[transform,background-color] duration-300 ease-expo hover:bg-white/8 active:scale-[0.97]",
+  "inline-flex h-10 items-center rounded-full px-5 text-sm font-medium text-ember ring-1 ring-inset ring-ember-line transition-[transform,background-color] duration-300 ease-expo hover:bg-ink/5 active:scale-[0.97]",
   ring,
 );
 const chipBase = cn(
   "inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 py-2 text-sm ring-1 ring-inset transition-[transform,background-color,color] duration-200 active:scale-[0.96]",
   ring,
 );
-const chipOff = "text-ember-2 ring-ember-line hover:text-ember hover:ring-white/25";
+const chipOff = "text-ember-2 ring-ember-line hover:text-ember hover:ring-ink/20";
 const chipOn = "bg-ember text-furnace ring-ember";
-const bubble = "w-fit max-w-full rounded-3xl rounded-bl-lg bg-furnace-2 px-4 py-3 text-[0.95rem] leading-relaxed ring-1 ring-inset ring-ember-line";
+const bubble = "w-fit max-w-full rounded-3xl rounded-bl-lg bg-white/75 px-4 py-3 text-[0.95rem] leading-relaxed ring-1 ring-inset ring-ember-line";
 
 export default function LeadChat({
   config,
@@ -159,7 +159,7 @@ export default function LeadChat({
       <header className="shrink-0 border-b border-ember-line px-5 pb-4 pt-5 sm:px-7 sm:pt-6">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h2 id={titleId} className="text-[clamp(1.35rem,3.4vw,1.75rem)] font-medium leading-tight tracking-[-0.04em]">
+            <h2 id={titleId} className="font-display text-[clamp(1.35rem,3.4vw,1.75rem)] font-normal leading-tight tracking-[-0.02em]">
               {config.title}
             </h2>
             <p className="mt-1 text-xs tabular-nums text-ember-3" aria-live="polite">
@@ -176,7 +176,7 @@ export default function LeadChat({
                 type="button"
                 aria-label="Close"
                 onClick={onClose}
-                className="grid size-11 place-items-center rounded-full text-ember-2 ring-1 ring-inset ring-ember-line transition-colors hover:bg-white/8 hover:text-ember"
+                className="grid size-11 place-items-center rounded-full text-ember-2 ring-1 ring-inset ring-ember-line transition-colors hover:bg-ink/5 hover:text-ember"
               >
                 <IconX size={18} stroke={1.75} />
               </button>
@@ -200,7 +200,7 @@ export default function LeadChat({
           <ul className="mt-3 flex max-h-[4.75rem] flex-wrap gap-1.5 overflow-y-auto" aria-label="Your answers">
             {form.pills.map((pill) => (
               <li key={pill.key} className="chat-pop flex max-w-full">
-                <span className="inline-flex max-w-full items-center gap-1 rounded-full bg-furnace-2 py-0.5 pl-3 pr-0.5 text-xs ring-1 ring-inset ring-ember-line">
+                <span className="inline-flex max-w-full items-center gap-1 rounded-full bg-white/75 py-0.5 pl-3 pr-0.5 text-xs ring-1 ring-inset ring-ember-line">
                   <span className="min-w-0 truncate">
                     <span className="text-ember-3">{pill.label}:</span>{" "}
                     {/* Re-keyed on change, so a corrected answer pops and is noticed. */}
@@ -214,7 +214,7 @@ export default function LeadChat({
                       onClick={() => form.editField(pill.key)}
                       aria-label={`Edit ${pill.label}`}
                       title={`Edit ${pill.label}`}
-                      className="grid size-7 shrink-0 place-items-center rounded-full text-ember-3 transition-colors hover:bg-white/10 hover:text-ember"
+                      className="grid size-7 shrink-0 place-items-center rounded-full text-ember-3 transition-colors hover:bg-ink/5 hover:text-ember"
                     >
                       <IconPencil size={12} stroke={2} aria-hidden />
                     </button>
@@ -249,7 +249,7 @@ export default function LeadChat({
         {typing && (
           <div className="chat-msg flex items-end gap-2.5" role="status" aria-label={`${config.agent.name} is typing`}>
             {shown[shown.length - 1]?.role === "agent" ? <span aria-hidden className="w-8 shrink-0" /> : <Avatar config={config} />}
-            <div className="flex h-11 items-center gap-1 rounded-3xl rounded-bl-lg bg-furnace-2 px-4 ring-1 ring-inset ring-ember-line">
+            <div className="flex h-11 items-center gap-1 rounded-3xl rounded-bl-lg bg-white/75 px-4 ring-1 ring-inset ring-ember-line">
               {[0, 1, 2].map((dot) => (
                 <span key={dot} aria-hidden className="chat-dot size-1.5 rounded-full bg-ember-2" style={{ "--i": dot } as React.CSSProperties} />
               ))}
@@ -283,7 +283,7 @@ export default function LeadChat({
                 placeholder={placeholder}
                 aria-label={field ? field.label : "Your message"}
                 enterKeyHint="send"
-                className="max-h-40 min-h-12 flex-1 resize-none rounded-3xl bg-furnace-2 px-5 py-3 text-base leading-6 text-ember ring-1 ring-inset ring-ember-line placeholder:text-ember-3 hover:ring-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-ember"
+                className="max-h-40 min-h-12 flex-1 resize-none rounded-3xl bg-white/75 px-5 py-3 text-base leading-6 text-ember ring-1 ring-inset ring-ember-line placeholder:text-ember-3 hover:ring-ink/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-ember"
               />
             ) : (
               <input
@@ -298,14 +298,14 @@ export default function LeadChat({
                 autoCapitalize={field && INPUT_MODE[field.type] ? "none" : "sentences"}
                 enterKeyHint="send"
                 // 16px, or iOS zooms the page when the input is focused.
-                className="h-12 min-w-0 flex-1 rounded-full bg-furnace-2 px-5 text-base text-ember ring-1 ring-inset ring-ember-line placeholder:text-ember-3 hover:ring-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-ember"
+                className="h-12 min-w-0 flex-1 rounded-full bg-white/75 px-5 text-base text-ember ring-1 ring-inset ring-ember-line placeholder:text-ember-3 hover:ring-ink/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-ember"
               />
             )}
             <button
               type="submit"
               aria-label="Send"
               disabled={!draft.trim()}
-              className="group grid size-12 shrink-0 place-items-center rounded-full bg-ember text-furnace transition-[transform,opacity,background-color] duration-300 ease-expo hover:bg-white active:scale-90 disabled:scale-95 disabled:opacity-40"
+              className="group grid size-12 shrink-0 place-items-center rounded-full bg-ink text-white transition-[transform,opacity,background-color] duration-300 ease-expo hover:bg-accent active:scale-90 disabled:scale-95 disabled:opacity-40"
             >
               <IconArrowUp size={18} stroke={2.25} aria-hidden className="transition-transform duration-200 group-enabled:group-hover:-translate-y-0.5" />
             </button>
@@ -406,7 +406,7 @@ function MessageBody({ message, config, form, live, showAvatar, onClose }: Messa
     case "summary":
       return (
         <AgentRow config={config} first={showAvatar}>
-          <div className="w-full rounded-3xl rounded-bl-lg bg-furnace-2 p-5 text-[0.95rem] ring-1 ring-inset ring-ember-line">
+          <div className="w-full rounded-3xl rounded-bl-lg bg-white/75 p-5 text-[0.95rem] ring-1 ring-inset ring-ember-line">
             {agentLabel}
             <p className="font-medium">{PHRASES.summaryTitle}</p>
             <SummaryList rows={message.rows} onEdit={live ? form.editField : undefined} />
@@ -486,7 +486,7 @@ function SummaryList({ rows, onEdit }: { rows: SummaryRow[]; onEdit?: (key: stri
               onClick={() => onEdit(row.key)}
               aria-label={`Edit ${row.label}`}
               title={`Edit ${row.label}`}
-              className="-mr-1 grid size-9 shrink-0 place-items-center rounded-full text-ember-3 transition-colors hover:bg-white/8 hover:text-ember"
+              className="-mr-1 grid size-9 shrink-0 place-items-center rounded-full text-ember-3 transition-colors hover:bg-ink/5 hover:text-ember"
             >
               <IconPencil size={14} stroke={2} aria-hidden />
             </button>
@@ -506,7 +506,7 @@ function SuccessCard({ config, rows, onClose }: { config: LeadChatConfig; rows: 
   const next = () => ({ "--i": step++ * 2 + 2 }) as React.CSSProperties;
 
   return (
-    <div role="status" className="chat-msg w-full rounded-3xl rounded-bl-lg bg-furnace-2 p-5 ring-1 ring-inset ring-white/20 sm:p-6">
+    <div role="status" className="chat-msg w-full rounded-3xl rounded-bl-lg bg-white/75 p-5 ring-1 ring-inset ring-ink/15 sm:p-6">
       <div className="flex items-center gap-3">
         <span className="relative grid size-10 shrink-0 place-items-center">
           <span aria-hidden className="chat-ripple absolute inset-0 rounded-full bg-ember" />
@@ -517,7 +517,7 @@ function SuccessCard({ config, rows, onClose }: { config: LeadChatConfig; rows: 
         <h3
           ref={headingRef}
           tabIndex={-1}
-          className="chat-pop text-xl font-medium tracking-[-0.035em] focus:outline-none sm:text-2xl"
+          className="chat-pop font-display text-xl font-normal tracking-[-0.02em] focus:outline-none sm:text-2xl"
           style={next()}
         >
           {output.successTitle}
@@ -539,7 +539,7 @@ function SuccessCard({ config, rows, onClose }: { config: LeadChatConfig; rows: 
           <ol className="mt-2.5 space-y-2 text-[0.95rem]">
             {output.nextSteps.map((text, index) => (
               <li key={index} className="flex gap-2.5">
-                <span className="grid size-6 shrink-0 place-items-center rounded-full text-xs font-medium ring-1 ring-inset ring-white/20">
+                <span className="grid size-6 shrink-0 place-items-center rounded-full text-xs font-medium ring-1 ring-inset ring-ink/15">
                   {index + 1}
                 </span>
                 <span className="pt-0.5">{text}</span>
@@ -649,7 +649,7 @@ function DatePick({ field, form }: { field: LeadField; form: AgenticForm }) {
         aria-label={field.label}
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        className="h-10 rounded-full bg-furnace-2 px-4 text-sm text-ember ring-1 ring-inset ring-ember-line [color-scheme:dark] focus:outline-none focus-visible:ring-2 focus-visible:ring-ember"
+        className="h-10 rounded-full bg-white/75 px-4 text-sm text-ember ring-1 ring-inset ring-ember-line [color-scheme:dark] focus:outline-none focus-visible:ring-2 focus-visible:ring-ember"
       />
       <button type="submit" disabled={!value} className={cn(solidBtn, "disabled:opacity-40")}>
         Use this date

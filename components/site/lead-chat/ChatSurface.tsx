@@ -107,7 +107,7 @@ export function ModeSwitch({ view, onChange }: { view: "agentic" | "classic"; on
       onClick={() => onChange(toChat ? "agentic" : "classic")}
       aria-label={label}
       title={label}
-      className="inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-sm text-ember-2 ring-1 ring-inset ring-ember-line transition-colors hover:bg-white/8 hover:text-ember"
+      className="inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-sm text-ember-2 ring-1 ring-inset ring-ember-line transition-colors hover:bg-ink/5 hover:text-ember"
     >
       <Icon size={16} stroke={1.75} aria-hidden />
       <span className="hidden sm:inline">{toChat ? "Chat" : "Form"}</span>

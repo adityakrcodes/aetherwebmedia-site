@@ -100,7 +100,7 @@ export default function DesignVisual() {
         >
           <p className="font-mono text-[9px] text-ember-3">Colors</p>
           <div className="grid grid-cols-3 gap-1">
-            {["#0c0c0c", "#3a3a3a", "#6a6a6a", "#a3a3a3", "#dcdcdb", "#f2f2f2"].map((c) => (
+            {["#181a2f", "#242e49", "#37415c", "#fda481", "#b4182d", "#54162b"].map((c) => (
               <span key={c} className="aspect-square rounded ring-1 ring-ember-line" style={{ background: c }} />
             ))}
           </div>
@@ -148,8 +148,8 @@ export default function DesignVisual() {
           {[
             ["padding", "12 24"],
             ["radius", "full"],
-            ["font", "Geist 500, 14"],
-            ["fill", "#0c0c0c"],
+            ["font", "Unbounded 500, 12"],
+            ["fill", "#181a2f"],
             ["states", "hover, focus, active"],
           ].map(([k, v]) => (
             <p key={k} className="flex justify-between gap-2 border-t border-ember-line pt-2 text-ember-2">

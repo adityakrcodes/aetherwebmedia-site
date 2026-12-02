@@ -8,10 +8,10 @@ import { services } from "@/lib/services";
 export default function Header() {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-5">
-      <div className="pointer-events-auto mx-auto flex h-14 max-w-[1120px] items-center justify-between gap-4 rounded-full border border-line bg-paper pl-4 pr-1.5 shadow-[0_8px_30px_-18px_rgb(0_0_0/0.35)] sm:pl-5">
+      <div className="pointer-events-auto mx-auto flex h-14 max-w-[1120px] items-center justify-between gap-4 glass rounded-full pl-4 pr-1.5 sm:pl-5">
         <Link href="/" className="flex items-center gap-2.5" aria-label={`${site.name} home`}>
           <Mark className="h-6" />
-          <span className="text-[0.95rem] font-semibold tracking-[-0.02em]">{site.short}</span>
+          <span className="display-wide text-[1.1rem] leading-none tracking-[-0.04em]">{site.short.toLowerCase()}</span>
         </Link>
 
         <nav aria-label="Primary" className="hidden lg:block">
@@ -20,8 +20,11 @@ export default function Header() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="rounded-full px-3.5 py-2 text-sm text-ink-2 transition-colors duration-200 hover:bg-ink/5 hover:text-ink"
+                  className="group/nav rounded-full px-3.5 py-2 font-wide text-[0.68rem] uppercase tracking-[0.2em] text-ink-2 transition-colors duration-200 hover:text-ink"
                 >
+                  <span aria-hidden className="mr-1.5 text-ink-3 transition-colors group-hover/nav:text-accent">
+                    /
+                  </span>
                   {item.label}
                 </Link>
               </li>
