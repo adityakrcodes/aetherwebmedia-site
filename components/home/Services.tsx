@@ -4,6 +4,7 @@ import { IconArrowUpRight } from "@tabler/icons-react";
 import { services } from "@/lib/services";
 import { SectionHead, Accent } from "@/components/ui/Section";
 import { cn } from "@/lib/utils";
+import ServicesWheel from "@/components/home/ServicesWheel";
 
 /** A real project shot per service, shown beside the hovered row. */
 const thumbs: Record<string, string> = {
@@ -57,9 +58,10 @@ export function ServiceList({ className }: { className?: string }) {
   );
 }
 
+/** Home services: the section heading, then the turning wheel of project cards (see ServicesWheel). */
 export default function Services() {
   return (
-    <section id="services" aria-labelledby="services-heading" className="section container-x pt-0 md:pt-0">
+    <section id="services" aria-labelledby="services-heading" className="section pt-0 md:pt-0">
       <SectionHead
         id="services-heading"
         index="01"
@@ -70,8 +72,11 @@ export default function Services() {
           </>
         }
         sub="Websites and software are the core. Design, brand and growth make them work harder."
+        className="container-x"
       />
-      <ServiceList className="mt-16 md:mt-20" />
+      <div className="mt-16 md:mt-20">
+        <ServicesWheel />
+      </div>
     </section>
   );
 }

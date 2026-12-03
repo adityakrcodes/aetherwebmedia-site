@@ -30,23 +30,35 @@ export default function Hero() {
           </div>
 
           {/* Promise + action */}
-          <div className="grid gap-x-10 gap-y-10 pb-16 lg:grid-cols-12 lg:items-end lg:pb-20">
+          <div className="grid gap-x-10 gap-y-12 pb-16 lg:grid-cols-12 lg:items-end lg:pb-20">
             {/*
-              Two voices: thin, tracked Fraunces capitals (the "Made Canvas" title) set against a larger light
-              italic. The contrast carries the line, so it needs no other decoration.
+              Two type voices at very different sizes: a small line of wide, tracked Unbounded capitals (the
+              engineering voice) with a large crimson Fraunces italic ampersand set between the words, then the
+              promise in huge light Fraunces italic, with a peach brush stroke under "sell." that draws itself once.
             */}
-            <h1 id="hero-heading" className="t-h1 rise lg:col-span-6" style={d(1)}>
-              <span className="block text-[0.62em] uppercase leading-[1.02] tracking-[0.04em] [font-weight:250]">
-                Websites &amp;
-                <br />
-                software
-              </span>
-              <Accent className="mt-[0.06em] block text-[1.22em] leading-[0.95]">that sell.</Accent>
+            <h1 id="hero-heading" className="hero-title t-h1 rise lg:col-span-6 min-[87.5rem]:col-span-5" style={d(1)}>
+              <span className="hero-kicker">
+                Websites <em className="hero-amp">&amp;</em> software
+              </span>{" "}
+              <Accent className="hero-promise">
+                that{" "}
+                <span className="relative inline-block">
+                  sell.
+                  <svg aria-hidden viewBox="0 0 200 24" preserveAspectRatio="none" className="hero-swoosh">
+                    <path pathLength={1} d="M4 16 C 48 7, 112 3, 196 10" />
+                  </svg>
+                </span>
+              </Accent>
             </h1>
-            <div className="lg:col-span-5 lg:col-start-8">
-              <p className="t-lead rise max-w-[38ch] text-ink-2" style={d(2)}>
-                Fast sites, SaaS products and custom software for growing businesses. Built to load fast, rank, and turn
-                visitors into customers.
+            <div className="lg:col-span-6 lg:col-start-7 lg:border-l lg:border-ink/12 lg:pl-10 min-[87.5rem]:col-span-5 min-[87.5rem]:col-start-8 min-[87.5rem]:pl-16">
+              <p className="t-label rise flex items-center gap-3 text-ink-3" style={d(2)}>
+                <span aria-hidden className="h-px w-8 bg-ink/30" />
+                What we build
+              </p>
+              <p className="t-lead rise mt-6 max-w-[36ch] text-ink-2 lg:text-[1.375rem] lg:leading-[1.5]" style={d(2)}>
+                Fast sites, SaaS products and custom software for growing businesses. Built to{" "}
+                <mark className="hl">load fast</mark>, <mark className="hl">rank</mark>, and{" "}
+                <mark className="hl">turn visitors into customers</mark>.
               </p>
               <div className="rise mt-8 flex flex-wrap items-center gap-3" style={d(3)}>
                 <StartProject />
