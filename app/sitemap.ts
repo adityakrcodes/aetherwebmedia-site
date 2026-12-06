@@ -13,5 +13,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: s.featured ? 0.9 : 0.7,
     })),
+    ...["payment-policy", "refund-policy"].map((p) => ({
+      url: `${site.url}/${p}`,
+      lastModified: now,
+      changeFrequency: "yearly" as const,
+      priority: 0.3,
+    })),
   ];
 }
