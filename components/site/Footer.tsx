@@ -71,7 +71,18 @@ export default function Footer() {
         <p>
           © {new Date().getFullYear()} {site.name}
         </p>
-        <p>Designed and built in-house.</p>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          <li>
+            <Link href="/payment-policy" className="transition-colors hover:text-ink">
+              Payment Policy
+            </Link>
+          </li>
+          <li>
+            <Link href="/refund-policy" className="transition-colors hover:text-ink">
+              Refund Policy
+            </Link>
+          </li>
+        </ul>
       </div>
     </footer>
   );
