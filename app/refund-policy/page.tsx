@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 /** Business terms the original draft left as placeholders. Confirm before relying on them. */
 const REQUEST_WINDOW_DAYS = 7;
-const PROCESSING_BUSINESS_DAYS = 10;
+const PROCESSING_BUSINESS_DAYS = 1-2;
 const PHONE = "+91 97981 80179";
 
 const link = "text-ink underline underline-offset-4";
