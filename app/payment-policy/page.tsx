@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/payment-policy" },
 };
 
-const b = (t: string) => <strong className="font-medium text-ink">{t}</strong>;
+const b = (t: string) => <strong className="font-bold text-ink">{t}</strong>;
 
 const sections: LegalSection[] = [
   {

@@ -54,7 +54,7 @@ export default function SoftwareVisual() {
           <g key={label} className="transition-opacity duration-500" style={{ opacity: a >= i ? 1 : 0.3 }}>
             <circle cx="60" cy={Y(i)} r={i === a ? 8 : 6} fill={a >= i ? "currentColor" : "#161616"} stroke="currentColor" strokeWidth="1.5" className="transition-all duration-500" />
             {i === a && <circle cx="60" cy={Y(i)} r="14" fill="none" stroke="currentColor" strokeOpacity="0.3" className="animate-ping origin-center [transform-box:fill-box]" />}
-            <text x="80" y={Y(i) + 4} fontSize="12" fill="currentColor" fontFamily="var(--font-geist-mono)">
+            <text x="80" y={Y(i) + 4} fontSize="12" fill="currentColor" fontFamily="var(--font-mono)">
               {label}
             </text>
           </g>

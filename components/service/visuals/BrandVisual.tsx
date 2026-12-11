@@ -5,7 +5,7 @@ import { Canvas, Layer } from "./shared";
 import { Mark } from "@/components/brand/Mark";
 import { cn } from "@/lib/utils";
 
-const SWATCHES = ["#0c0c0c", "#3a3a3a", "#8a8a8a", "#dcdcdb", "#f2f2f2"];
+const SWATCHES = ["#181a2f", "#37415c", "#b4182d", "#fda481", "#f7f5f4"];
 
 /** Brand: moodboard, positioning, concepts, the final mark, its guidelines and its rollout. */
 export default function BrandVisual() {
@@ -23,12 +23,12 @@ export default function BrandVisual() {
           </div>
         </div>
         <div className="dot-grid rounded-lg bg-furnace-2 text-ember" />
-        <div className="rounded-lg bg-[linear-gradient(160deg,#f2f2f2,#3a3a3a)]" />
+        <div className="rounded-lg bg-crimson" />
         <div className="grid place-items-center rounded-lg bg-ember text-furnace">
-          <span className="text-3xl font-semibold tracking-[-0.06em]">Ag</span>
+          <span className="display-wide text-3xl">Ag</span>
         </div>
-        <div className="rounded-lg bg-[radial-gradient(circle_at_30%_30%,#8a8a8a,#0c0c0c_70%)]" />
-        <div className="rounded-lg bg-[repeating-linear-gradient(90deg,#222_0_6px,#161616_6px_12px)]" />
+        <div className="rounded-lg bg-peach" />
+        <div className="rounded-lg bg-[repeating-linear-gradient(90deg,#e4dcd8_0_6px,#efeae7_6px_12px)]" />
       </Layer>
 
       {/* 1. positioning map */}
@@ -89,7 +89,7 @@ export default function BrandVisual() {
       {/* 3. identity */}
       <Layer show={a === 3} className="inset-0 flex items-center justify-center gap-5">
         <Mark className="h-28 drop-shadow-[0_0_30px_rgb(255_255_255/0.35)] sm:h-36" />
-        <span className="text-4xl font-semibold tracking-[-0.05em] sm:text-6xl">aether</span>
+        <span className="display-wide text-4xl sm:text-6xl">aether</span>
       </Layer>
 
       {/* 4. guidelines */}
@@ -97,13 +97,13 @@ export default function BrandVisual() {
         <div className="col-span-2 flex overflow-hidden rounded-xl ring-1 ring-ember-line">
           {SWATCHES.map((c, i) => (
             <div key={c} className="flex h-20 flex-1 items-end p-2" style={{ background: c }}>
-              <span className={cn("font-mono text-[9px]", i < 3 ? "text-white/80" : "text-black/70")}>{c}</span>
+              <span className={cn("font-mono text-[9px]", i < 2 ? "text-white/85" : "text-ink/70")}>{c}</span>
             </div>
           ))}
         </div>
         <div className="rounded-xl bg-furnace-2 p-4 ring-1 ring-ember-line">
-          <p className="text-5xl font-medium leading-none tracking-[-0.05em]">Aa</p>
-          <p className="mt-2 font-mono text-[10px] text-ember-3">Geist, 500</p>
+          <p className="font-display text-5xl font-light leading-none">A<span className="serif">a</span></p>
+          <p className="mt-2 font-mono text-[10px] text-ember-3">Fraunces / Unbounded / Lato</p>
         </div>
         <div className="grid place-items-center rounded-xl bg-furnace-2 ring-1 ring-ember-line">
           <span className="relative p-3 outline-1 outline-dashed outline-ember-3">
@@ -124,7 +124,7 @@ export default function BrandVisual() {
         </div>
         <div className="absolute bottom-[4%] left-[18%] right-[4%] flex h-[42%] items-center justify-center gap-4 rounded-xl bg-furnace-2 ring-1 ring-ember-line">
           <Mark className="h-14" />
-          <span className="text-3xl font-semibold tracking-[-0.05em]">aether</span>
+          <span className="display-wide text-3xl">aether</span>
         </div>
       </Layer>
     </Canvas>

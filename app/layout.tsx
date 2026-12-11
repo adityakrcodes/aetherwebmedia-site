@@ -1,24 +1,40 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Fraunces, Lato, Unbounded } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import ClientEffects from "@/components/site/ClientEffects";
+import ClickFire from "@/components/brand/ClickFire";
 import LeadDialog from "@/components/site/LeadDialog";
 
-const geist = Geist({
-  variable: "--font-geist-sans",
+/*
+  Three typefaces, no more (after the user's "Made Canvas / Commuter Sans / Lato" sheet):
+  - Fraunces: titles. High optical size, light weights: thin hairlines, high contrast, precise.
+  - Unbounded: a wide geometric sans for the engineered voice: the hollow hero wordmark, logo, numbers, tracked
+    capitals (labels, nav, buttons) and code-like snippets.
+  - Lato: paragraphs and UI text.
+*/
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const lato = Lato({
+  variable: "--font-lato",
+  subsets: ["latin"],
+  weight: ["300", "400", "700"],
+  display: "swap",
+});
+
+const unbounded = Unbounded({
+  variable: "--font-unbounded",
   subsets: ["latin"],
   display: "swap",
-  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -59,10 +75,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f2f2f1" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-  ],
+  themeColor: "#f7f5f4",
+  colorScheme: "light",
 };
 
 const organizationLd = {
@@ -79,7 +93,7 @@ const organizationLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${fraunces.variable} ${lato.variable} ${unbounded.variable}`}>
       <body className="min-h-dvh font-sans antialiased">
         <a href="#main" className="skip-link">
           Skip to content
@@ -89,6 +103,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Footer />
         <LeadDialog />
         <ClientEffects />
+        <ClickFire />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }}

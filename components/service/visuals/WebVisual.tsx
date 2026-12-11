@@ -64,7 +64,7 @@ export default function WebVisual() {
               ].map(([x, y, label, w]) => (
                 <g key={label as string}>
                   <rect x={x as number} y={y as number} width={w as number} height={26} rx={7} fill="#222" stroke="currentColor" strokeOpacity="0.25" />
-                  <text x={(x as number) + (w as number) / 2} y={(y as number) + 17} textAnchor="middle" fontSize="10" fill="currentColor" fontFamily="var(--font-geist-mono)">
+                  <text x={(x as number) + (w as number) / 2} y={(y as number) + 17} textAnchor="middle" fontSize="10" fill="currentColor" fontFamily="var(--font-mono)">
                     {label}
                   </text>
                 </g>

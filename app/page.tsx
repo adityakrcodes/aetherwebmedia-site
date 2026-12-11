@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
+import Proof from "@/components/home/Proof";
 import Statement from "@/components/home/Statement";
 import Services from "@/components/home/Services";
 import WhatYouGet from "@/components/home/WhatYouGet";
@@ -16,15 +17,15 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "What do you build?",
-    a: "Mostly websites and software: marketing sites, online stores, web apps, SaaS products and internal tools. We also design and build mobile apps, and help with branding, UI/UX and marketing around them.",
+    a: "Mostly websites and software: marketing sites, stores, web apps, SaaS products and internal tools. Plus mobile apps, UI/UX, branding and marketing around them.",
   },
   {
     q: "How much does a project cost?",
-    a: "Every project is quoted individually, based on its scope. After a free call you get a written proposal with the exact scope, timeline and cost before any work starts.",
+    a: "Every project is quoted on its scope. After a free call you get a written proposal with scope, timeline and cost, before any work starts.",
   },
   {
     q: "How long does it take?",
-    a: "A landing page takes 1-2 weeks, a marketing website 2-4 weeks and a SaaS MVP 4-6 weeks. Bigger platforms are planned in phases so you can launch sooner.",
+    a: "Landing page: 1-2 weeks. Marketing site: 2-4 weeks. SaaS MVP: 4-6 weeks. Bigger platforms ship in phases so you launch sooner.",
   },
   {
     q: "Do I own the code and designs?",
@@ -32,11 +33,11 @@ const faqs = [
   },
   {
     q: "How do we work together?",
-    a: "You work directly with the designers and engineers on your project. Expect a weekly preview link, a shared board of what is in progress and quick replies on email or chat.",
+    a: "Directly with the designers and engineers on your project, with a weekly preview link, a shared board and quick replies on email or chat.",
   },
   {
     q: "What happens after launch?",
-    a: "Every project includes a support window for fixes and small changes. After that you can keep us on monthly for new features, or take everything in-house with full documentation.",
+    a: "A support window for fixes is included. After that, keep us on monthly or take it in-house with full documentation.",
   },
 ];
 
@@ -44,6 +45,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Proof />
       <Statement />
       <Services />
       <WhatYouGet />

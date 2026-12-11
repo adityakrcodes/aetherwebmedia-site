@@ -13,6 +13,7 @@ import GrowthVisual from "@/components/service/visuals/GrowthVisual";
 import Work from "@/components/home/Work";
 import Faq from "@/components/site/Faq";
 import { CtaStage } from "@/components/site/Stage";
+import { SectionHead, Accent } from "@/components/ui/Section";
 
 export const dynamicParams = false;
 
@@ -67,26 +68,46 @@ export default async function ServicePage({ params }: Props) {
       <Builds s={s} />
       <Outcomes s={s} />
 
-      <section id="process" aria-labelledby="process-heading" className="container-x pb-12">
-        <h2
+      <section id="process" aria-labelledby="process-heading" className="section container-x pb-12 md:pb-12">
+        <SectionHead
           id="process-heading"
-          data-reveal
-          className="max-w-4xl text-[clamp(2.2rem,4.6vw,4.25rem)] font-medium leading-[1] tracking-[-0.05em]"
-        >
-          {s.processTitle}.
-        </h2>
-        <p data-reveal className="mt-5 max-w-lg text-lg text-ink-2">
-          Six steps, with something real to review at the end of each one.
-        </p>
-        <div className="mt-6">
+          index="03"
+          label="Process"
+          title={
+            <>
+              {s.processTitle} <Accent>in six steps.</Accent>
+            </>
+          }
+          sub="Something real to review at the end of every step."
+        />
+        <div className="mt-12">
           <ProcessScroller steps={s.process} visual={visuals[s.visual]} title={s.processTitle} />
         </div>
       </section>
 
       <Included s={s} />
       <Plans s={s} />
-      {s.work && <Work items={s.work} heading="Recent work" />}
-      <Faq faqs={s.faqs} heading={`${s.name}, answered.`} service={s.name} />
+      {s.work && (
+        <Work
+          items={s.work}
+          index="05"
+          className="pt-0 md:pt-0"
+          heading={
+            <>
+              Recent <Accent>work.</Accent>
+            </>
+          }
+        />
+      )}
+      <Faq
+        faqs={s.faqs}
+        service={s.name}
+        heading={
+          <>
+            {s.name}, <Accent>answered.</Accent>
+          </>
+        }
+      />
       <OtherServices current={s.slug} />
       <CtaStage service={s.name} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />

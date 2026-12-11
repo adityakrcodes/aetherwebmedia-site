@@ -1,33 +1,69 @@
 @import "tailwindcss";
 
 /*
-  Aether design tokens.
-  Monochrome by design: the brand mark is a chrome flame, so "fire" is expressed
-  through light, motion and ASCII texture rather than color.
-  - paper / ink: the page canvas and its text
-  - furnace / ember: the dark "stage" panels and the light that lives on them
+  Aether design tokens: sunset theme.
+  Palette: midnight #181A2F, navy #242E49, slate #37415C, peach #FDA481, crimson #B4182D, wine #54162B.
+  - paper / ink: a warm off-white canvas and its midnight text (slate for secondary text)
+  - furnace / ember: RAISED surfaces and the text on them (white and midnight on the page).
+  - Stages (heroes, closing CTA) are a pale sunset: peach and blush light with faint crimson and navy,
+    fading into the page colour at their edges so sections flow into one another. Dark text on them.
+  - Cards are solid swatches: peach and blush carry midnight text; crimson, navy, slate and wine carry white.
+  - accent: crimson. Text is always solid: no gradient text.
+  - The primary CTA is a solid midnight pill with a crimson arrow disc.
   Radius rule: interactive elements are full pills, cards use --radius-card,
   stage panels use --radius-stage.
+
+  Typefaces, three only: Fraunces (titles: thin, high-contrast, light italic accents), Unbounded (wide
+  geometric sans: wordmark, figures, tracked capitals, code-like text), Lato (paragraphs and UI).
+
+  Type scale: a perfect fourth (x1.333) from a 16px body.
+    -1  0.75rem   labels (mono, uppercase)
+     0  1rem      body
+     1  1.333rem  lead / subtitle
+     2  1.777rem  h4, card titles
+     3  2.369rem  h3
+     4  3.157rem  h2 (mobile) ... 5  4.209rem  h2 (desktop)
+     6  5.61rem   h1
+     7  7.478rem  display
+  A heading's subtitle sits four steps below it (h1 -> lead is 6 -> 1 on desktop, h2 -> lead 5 -> 1),
+  so every heading/subtitle pair keeps the same ~3.2-4.2x contrast. Line lengths: headings ~16ch, leads ~42ch.
 */
 @theme {
-  --color-paper: #f2f2f1;
-  --color-paper-2: #e7e7e6;
-  --color-paper-3: #dcdcdb;
-  --color-ink: #0f0f0f;
-  --color-ink-2: #555555;
-  --color-ink-3: #6b6b6b;
-  --color-line: rgb(15 15 15 / 0.1);
+  /* Page and ink: a warm off-white page, midnight ink (#181A2F), slate secondary text (#37415C). */
+  --color-paper: #f7f5f4;
+  --color-paper-2: #efeae7;
+  --color-paper-3: #e4dcd8;
+  --color-ink: #181a2f;
+  --color-ink-2: #37415c;
+  --color-ink-3: #5b6378;
+  --color-line: rgb(24 26 47 / 0.12);
 
-  --color-furnace: #0c0c0c;
-  --color-furnace-2: #161616;
-  --color-furnace-3: #222222;
-  --color-ember: #f2f2f2;
-  --color-ember-2: #a3a3a3;
-  --color-ember-3: #7d7d7d;
-  --color-ember-line: rgb(255 255 255 / 0.1);
+  --color-furnace: #ffffff;
+  --color-furnace-2: #fbf9f8;
+  --color-furnace-3: #efeae7;
+  --color-ember: #181a2f;
+  --color-ember-2: #37415c;
+  --color-ember-3: #5b6378;
+  --color-ember-line: rgb(24 26 47 / 0.1);
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  /* The palette, exactly as given, plus one pale step of peach for quiet surfaces. */
+  --color-midnight: #181a2f;
+  --color-navy: #242e49;
+  --color-slate: #37415c;
+  --color-peach: #fda481;
+  --color-crimson: #b4182d;
+  --color-wine: #54162b;
+  --color-blush: #fde3d6;
+
+  /* The one accent: crimson, solid (6.3:1 on the page, 6.6:1 under white). */
+  --color-accent: #b4182d;
+  --color-accent-2: #54162b;
+
+  --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-wide: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+  /* No separate mono face: code-like text uses the wide sans with tabular figures. */
+  --font-mono: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 1.75rem;
   --radius-stage: 2.25rem;
@@ -37,27 +73,12 @@
   --breakpoint-xs: 26rem;
 }
 
-/* Dark mode: same hierarchy, inverted canvas. Stages stay dark and pick up a hairline. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-paper: #0a0a0a;
-    --color-paper-2: #141414;
-    --color-paper-3: #1d1d1d;
-    --color-ink: #ededed;
-    --color-ink-2: #a0a0a0;
-    --color-ink-3: #808080;
-    --color-line: rgb(255 255 255 / 0.1);
-    --color-furnace: #111111;
-    --color-furnace-2: #1a1a1a;
-    --color-furnace-3: #262626;
-    color-scheme: dark;
-  }
-}
-
 @layer base {
   :root {
-    --fire: rgb(255 255 255 / 0.62);
+    --fire: #b4182d;
     --header-h: 3.5rem;
+    /* Grain, so washes read as light on paper rather than flat CSS gradients. Static, tiny, tiled. */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.09 0 0 0 0 0.07 0 0 0 0 0.11 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     color-scheme: light;
   }
 
@@ -98,6 +119,227 @@
 }
 
 @layer components {
+  /* ---------- Type scale (see header) ---------- */
+  /*
+    Display lines are Fraunces at a high optical size: thin hairlines, high contrast, the "Made Canvas" title.
+    Weight steps up as size steps down, so smaller headings keep the same visual colour as the big ones.
+  */
+  .t-display,
+  .t-h1,
+  .t-h2,
+  .t-h3,
+  .t-h4,
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+  }
+  .t-display {
+    font-size: clamp(3.157rem, 1.1rem + 7.2vw, 7.478rem);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    font-weight: 300;
+  }
+  .t-h1 {
+    font-size: clamp(2.75rem, 1.35rem + 4.6vw, 5.61rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    font-weight: 300;
+  }
+  .t-h2 {
+    font-size: clamp(2.369rem, 1.45rem + 3vw, 4.209rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    font-weight: 330;
+  }
+  .t-h3 {
+    font-size: clamp(1.777rem, 1.3rem + 1.5vw, 2.369rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    font-weight: 380;
+  }
+  .t-h4 {
+    font-size: clamp(1.333rem, 1.15rem + 0.6vw, 1.777rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    font-weight: 420;
+  }
+  .t-lead {
+    font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.333rem);
+    line-height: 1.55;
+  }
+  /* Wide geometric capitals, tracked out: the "Commuter Sans" caption above every title. */
+  .t-label {
+    font-family: var(--font-wide);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  /* The subheader cut of the same: bigger and a touch heavier, for short titles. */
+  .t-sub {
+    font-family: var(--font-wide);
+    font-size: clamp(0.8125rem, 0.76rem + 0.2vw, 0.9375rem);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  /* The accent: one phrase per title in Fraunces light italic, in the solid accent colour. */
+  .serif {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+  }
+  /* The engineered voice: wide geometric sans for the wordmark, big figures and the giant word. */
+  .display-wide {
+    font-family: var(--font-wide);
+    font-weight: 500;
+    letter-spacing: -0.06em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Generous, consistent vertical rhythm between sections. */
+  .section {
+    padding-block: clamp(5rem, 2.75rem + 7vw, 9rem);
+  }
+
+  /* A soft status dot. Still by default: it only pulses a few times when it first appears. */
+  .live-dot {
+    position: relative;
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--color-accent);
+    box-shadow: 0 0 0 3px rgb(180 24 45 / 0.18);
+    flex-shrink: 0;
+  }
+  .live-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--color-accent);
+    opacity: 0;
+    animation: ping 1.6s ease-out 0.8s 4;
+  }
+
+  /* ---------- Sunset light: the palette as soft dawn light, solid everywhere else ---------- */
+
+  /*
+    The hero stage: a pale sunset. Peach and blush glows with faint crimson and navy in them, over a
+    blush-white that settles into the page colour at the bottom edge, so the hero flows into the page
+    with no seam. Text on it is the page's dark ink.
+  */
+  .aurora-stage {
+    /* Kept in a variable so the hollow hero wordmark can fill its letters with the same light. */
+    --hero-light:
+      radial-gradient(58% 63% at 10% 14%, rgb(253 164 129 / 0.70), transparent 78%),
+      radial-gradient(50% 56% at 92% 8%, rgb(180 24 45 / 0.39), transparent 78%),
+      radial-gradient(42% 48% at 70% 30%, rgb(180 24 45 / 0.14), transparent 78%),
+      radial-gradient(52% 54% at 30% 34%, rgb(72 96 168 / 0.31), transparent 78%),
+      radial-gradient(48% 48% at 46% 4%, rgb(253 164 129 / 0.36), transparent 78%),
+      radial-gradient(56% 52% at 58% 50%, rgb(253 164 129 / 0.36), transparent 78%),
+      radial-gradient(54% 52% at 18% 70%, rgb(55 65 92 / 0.22), transparent 78%),
+      radial-gradient(50% 50% at 88% 64%, rgb(72 96 168 / 0.34), transparent 78%),
+      radial-gradient(44% 42% at 66% 86%, rgb(180 24 45 / 0.13), transparent 78%),
+      linear-gradient(180deg, #fae3da 0%, #f6e6e4 40%, #f4eeee 74%, var(--color-paper) 100%);
+    background: var(--grain), var(--hero-light);
+  }
+  /* The closing stage: the same light, rising out of the page and settling back into it at both edges. */
+  .aurora-stage-cta {
+    background:
+      var(--grain),
+      radial-gradient(45% 45% at 22% 55%, rgb(253 164 129 / 0.36), transparent 72%),
+      radial-gradient(40% 45% at 80% 40%, rgb(180 24 45 / 0.08), transparent 72%),
+      radial-gradient(45% 40% at 60% 75%, rgb(55 65 92 / 0.06), transparent 72%),
+      linear-gradient(180deg, var(--color-paper) 0%, #faefea 30%, #fbece5 60%, #f9f1ee 85%, var(--color-paper) 100%);
+  }
+  /* A soft pool of palette colour behind a section's content. Place it absolutely, behind (-z-10). */
+  .wash {
+    pointer-events: none;
+    /* fades to nothing before the box edge, so a wash never shows its rectangle */
+    -webkit-mask-image: radial-gradient(50% 50% at 50% 50%, #000 45%, transparent 100%);
+    mask-image: radial-gradient(50% 50% at 50% 50%, #000 45%, transparent 100%);
+    background:
+      radial-gradient(40% 50% at 22% 50%, rgb(253 164 129 / 0.35), transparent 70%),
+      radial-gradient(36% 50% at 55% 55%, rgb(180 24 45 / 0.1), transparent 70%),
+      radial-gradient(40% 50% at 84% 45%, rgb(55 65 92 / 0.18), transparent 70%);
+  }
+  .grain {
+    background-image: var(--grain);
+  }
+
+  /*
+    Glass. A frosted, slightly tinted pane with a lit top edge.
+    Rule: only over content that holds still (washes, images, the page while scrolling), never over a
+    running animation, or the blur is recomputed every frame.
+  */
+  .glass {
+    background: rgb(255 255 255 / 0.55);
+    -webkit-backdrop-filter: blur(22px) saturate(1.7);
+    backdrop-filter: blur(22px) saturate(1.7);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.9),
+      inset 0 0 0 1px rgb(255 255 255 / 0.55),
+      0 1px 2px rgb(24 26 47 / 0.05),
+      0 24px 60px -28px rgb(24 26 47 / 0.22);
+  }
+  .glass-strong {
+    background: rgb(255 255 255 / 0.72);
+    -webkit-backdrop-filter: blur(28px) saturate(1.8);
+    backdrop-filter: blur(28px) saturate(1.8);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 1),
+      inset 0 0 0 1px rgb(255 255 255 / 0.7),
+      0 30px 80px -30px rgb(24 26 47 / 0.28);
+  }
+  /* Without backdrop-filter support, glass falls back to a near-opaque pane so text stays legible. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass,
+    .glass-strong {
+      background: rgb(255 255 255 / 0.9);
+    }
+  }
+
+  /*
+    Cards: one solid palette swatch each, with grain. Peach and blush take midnight text (>= 8:1);
+    crimson, navy, slate and wine take white text (>= 6:1).
+  */
+  .tint {
+    position: relative;
+    isolation: isolate;
+  }
+  .tint::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-image: var(--grain);
+    pointer-events: none;
+  }
+  .tint-peach {
+    background: var(--color-peach);
+  }
+  .tint-blush {
+    background: var(--color-blush);
+  }
+  .tint-crimson {
+    background: var(--color-crimson);
+  }
+  .tint-navy {
+    background: var(--color-navy);
+  }
+  .tint-slate {
+    background: var(--color-slate);
+  }
+  .tint-wine {
+    background: var(--color-wine);
+  }
+
   .container-x {
     margin-inline: auto;
     width: 100%;
@@ -125,58 +367,7 @@
     flex-shrink: 0;
   }
 
-  /* Inline capsule of moving light, the monochrome take on a motion-blurred flame streak. */
-  .ember-pill {
-    position: relative;
-    display: inline-block;
-    width: 2.3em;
-    height: 0.92em;
-    margin-inline: 0.08em;
-    vertical-align: -0.06em;
-    overflow: hidden;
-    border-radius: 999px;
-    background: radial-gradient(130% 160% at 25% 60%, #3b3b3b 0%, #0c0c0c 62%);
-    isolation: isolate;
-  }
-  /* The softness is baked into the gradient (no filter), so each streak is a cached texture that only moves. */
-  .ember-pill > i {
-    position: absolute;
-    inset: calc(38% - 6px) -40% calc(30% - 6px);
-    background: radial-gradient(closest-side, #fff, rgb(255 255 255 / 0.8) 35%, rgb(255 255 255 / 0.35) 68%, transparent);
-    opacity: 0.9;
-    animation: ember-streak 2.6s var(--ease-expo) infinite;
-  }
-  .ember-pill > i:nth-child(2) {
-    inset: calc(62% - 6px) -30% calc(14% - 6px);
-    opacity: 0.55;
-    animation-duration: 3.4s;
-    animation-delay: -1.1s;
-  }
-  .ember-pill > i:nth-child(3) {
-    inset: calc(12% - 6px) -50% calc(64% - 6px);
-    opacity: 0.4;
-    animation-duration: 4.2s;
-    animation-delay: -2.3s;
-  }
-  /* On buttons the pill holds still until hovered, so an idle page (header included) stops rendering frames. */
-  .ember-pill[data-still] > i {
-    animation-play-state: paused;
-  }
-  .group:is(:hover, :focus-visible) .ember-pill[data-still] > i {
-    animation-play-state: running;
-  }
-
   /* Image capsule used inline inside display type. */
-  .img-pill {
-    position: relative;
-    display: inline-block;
-    width: 2.3em;
-    height: 0.92em;
-    margin-inline: 0.08em;
-    vertical-align: -0.06em;
-    overflow: hidden;
-    border-radius: 999px;
-  }
 
   /*
     Soft streaks of light used as card backgrounds.
@@ -196,17 +387,19 @@
     width: 160%;
     top: calc(var(--top) - var(--soft));
     height: calc(var(--band) + 2 * var(--soft));
+    --c: 180 24 45;
     background: radial-gradient(
       closest-side at 45% 50%,
-      rgb(255 255 255 / 0.8),
-      rgb(255 255 255 / 0.71) 30%,
-      rgb(255 255 255 / 0.42) 55%,
-      rgb(255 255 255 / 0.12) 80%,
+      rgb(var(--c) / 0.55),
+      rgb(var(--c) / 0.45) 30%,
+      rgb(var(--c) / 0.26) 55%,
+      rgb(var(--c) / 0.08) 80%,
       transparent
     );
     animation: streak-drift 7s ease-in-out infinite alternate;
   }
   .streaks > i:nth-child(1) {
+    --c: 253 164 129;
     --top: 30%;
     --band: 18%;
     opacity: 0.55;
@@ -220,6 +413,7 @@
     animation-delay: -2s;
   }
   .streaks > i:nth-child(3) {
+    --c: 55 65 92;
     --top: 60%;
     --band: 12%;
     opacity: 0.35;
@@ -265,15 +459,6 @@
 
 /* ---------- Motion ---------- */
 
-@keyframes ember-streak {
-  0% {
-    transform: translateX(-55%) scaleX(0.5);
-  }
-  100% {
-    transform: translateX(55%) scaleX(1.15);
-  }
-}
-
 @keyframes streak-drift {
   0% {
     transform: translateX(-12%) skewY(-4deg);
@@ -300,18 +485,6 @@
   }
   to {
     opacity: 1;
-  }
-}
-
-/* Bento: bars grow in once the card is revealed. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .grow-bars > i {
-    transform-origin: bottom;
-    transition: transform 1.1s var(--ease-expo);
-    transition-delay: calc(var(--i) * 45ms + 200ms);
-  }
-  [data-reveal]:not([data-in]) .grow-bars > i {
-    transform: scaleY(0.08);
   }
 }
 
@@ -349,92 +522,6 @@
   }
 }
 
-/*
-  Bento: a white ember travelling along the growth curve.
-  `.comet` covers the curve's 300x170 box and moves through points sampled along the path
-  (equal arc length, ease-in-out baked in), so it is a transform animation instead of a repaint.
-*/
-.comet {
-  animation: comet 5.5s linear infinite alternate;
-}
-.comet > i {
-  position: absolute;
-  left: -3.5px;
-  top: -3.5px;
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: #fff;
-  box-shadow:
-    0 0 6px 1px #fff,
-    0 0 22px 6px rgb(255 255 255 / 0.32);
-}
-@keyframes comet {
-  0% {
-    transform: translate(6.98%, 93.77%);
-  }
-  5% {
-    transform: translate(7.46%, 93.6%);
-  }
-  10% {
-    transform: translate(8.96%, 93.04%);
-  }
-  15% {
-    transform: translate(11.54%, 92.03%);
-  }
-  20% {
-    transform: translate(15.24%, 90.49%);
-  }
-  25% {
-    transform: translate(19.99%, 88.25%);
-  }
-  30% {
-    transform: translate(25.75%, 84.98%);
-  }
-  35% {
-    transform: translate(32.27%, 80.2%);
-  }
-  40% {
-    transform: translate(39.2%, 73.44%);
-  }
-  45% {
-    transform: translate(46.33%, 65.1%);
-  }
-  50% {
-    transform: translate(53.96%, 57.02%);
-  }
-  55% {
-    transform: translate(61.48%, 48.64%);
-  }
-  60% {
-    transform: translate(68.26%, 39.45%);
-  }
-  65% {
-    transform: translate(74.49%, 30.79%);
-  }
-  70% {
-    transform: translate(80.12%, 23.28%);
-  }
-  75% {
-    transform: translate(85.05%, 17.1%);
-  }
-  80% {
-    transform: translate(89.16%, 12.28%);
-  }
-  85% {
-    transform: translate(92.36%, 8.73%);
-  }
-  90% {
-    transform: translate(94.63%, 6.31%);
-  }
-  95% {
-    transform: translate(95.96%, 4.92%);
-  }
-  100% {
-    transform: translate(96.4%, 4.48%);
-  }
-}
-
 /* Process visuals */
 /* The glow is a fixed shadow on a pseudo-element; fading its opacity avoids repainting a box-shadow each frame. */
 .sprint-card {
@@ -445,7 +532,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: 0 0 18px 0 rgb(255 255 255 / 0.25);
+  box-shadow: 0 0 18px 0 rgb(180 24 45 / 0.3);
   opacity: 0;
   pointer-events: none;
   animation: sprint-glow 1.8s ease-in-out infinite alternate;
@@ -638,287 +725,653 @@ html:has(.lead-dialog[open]) {
   }
 }
 
-/* ---------- Process ---------- */
+/* ---------- Editorial Furnace: section pieces ---------- */
 
-/*
-  Every step reads three values:
-  --lit  0 until the step plays, then 1. Styles are written as calc()s of it, so one switch drives every transition.
-  --play paused until the step plays, for its keyframe animations.
-  --t    when the step starts. On wide screens the steps share one timeline (started by whichever plays first)
-         and --t staggers them to the moment the flame reaches each node.
-  Without JS, or with reduced motion, everything is simply lit.
-*/
-.proc {
-  --play: running;
-}
-.proc-step {
-  --lit: 1;
-  --play: running;
-  --t: 0s;
-}
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .proc:not(:has([data-playing])) {
-    --play: paused;
-  }
-  .proc-step:not([data-playing]) {
-    --lit: 0;
-    --play: paused;
-  }
-  @media (min-width: 1280px) {
-    .proc-step {
-      --t: calc(var(--i) * 1.1s + 0.2s);
-    }
-    .proc:has([data-playing]) .proc-step {
-      --lit: 1;
-      --play: running;
-    }
-  }
-}
-
-/* Step layout: stacked on phones, text beside the visual on tablets, a column with the visual on top on desktop. */
-.proc-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "label" "title" "body" "tile" "get";
-}
-@media (min-width: 768px) {
-  .proc-body {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    grid-template-rows: auto auto 1fr auto;
-    grid-template-areas: "label tile" "title tile" "body tile" "get tile";
-    column-gap: 2.5rem;
-  }
-}
-@media (min-width: 1280px) {
-  .proc-body {
-    height: 100%;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto 1fr auto;
-    grid-template-areas: "label" "tile" "title" "body" "get";
-  }
-  .proc-step + .proc-step::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 3.75rem;
-    bottom: 1.5rem;
-    width: 1px;
-    background: var(--color-ember-line);
-  }
-}
-
-/* The fuse: a dashed cord that burns into a solid line. */
-.proc-cord {
-  background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.2) 0 5px, transparent 5px 10px);
-}
-.proc-cord-v {
-  background: repeating-linear-gradient(180deg, rgb(255 255 255 / 0.2) 0 5px, transparent 5px 10px);
-}
-.proc-burnt {
-  background: linear-gradient(90deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.85) 92%, #fff);
-}
-.proc-burn-v {
-  background: linear-gradient(180deg, #fff, rgb(255 255 255 / 0.3));
-  transform-origin: top;
-  transform: scaleY(var(--lit));
-  transition: transform 1.4s var(--ease-expo) calc(var(--t) + 0.35s);
-}
-
-/*
-  Wide screens: the burnt line and the flame are full-width layers whose right edge is the flame.
-  Sliding them by a quarter of the row moves the flame from node to node (--x0 is the first node's offset).
-  It moves, pauses at each node, and flares on arrival at launch.
-*/
-.proc-fuse {
-  --x0: calc(1.5rem + 5px);
-}
-.proc-run {
-  transform: translateX(calc(-25% + var(--x0)));
-}
-.proc-flame {
-  transform-origin: 50% 100%;
-}
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .proc-run {
-    animation: proc-run 3.9s 0.2s both;
-    animation-play-state: var(--play);
-  }
-  .proc-flame {
-    animation: proc-flame 3.9s 0.2s both;
-    animation-play-state: var(--play);
-  }
-}
-@keyframes proc-run {
-  0%,
-  7.7% {
-    transform: translateX(calc(-100% + var(--x0)));
-    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  28.2%,
-  35.9% {
-    transform: translateX(calc(-75% + var(--x0)));
-    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  56.4%,
-  64.1% {
-    transform: translateX(calc(-50% + var(--x0)));
-    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  84.6%,
-  100% {
-    transform: translateX(calc(-25% + var(--x0)));
-  }
-}
-/* The flame leans back while it travels, settles at each node and flares at the last one. */
-@keyframes proc-flame {
-  0%,
-  7.7%,
-  33%,
-  35.9%,
-  61%,
-  64.1%,
-  100% {
-    transform: none;
-  }
-  14%,
-  42%,
-  70.5% {
-    transform: skewX(14deg) scaleY(0.88);
-  }
-  24%,
-  52%,
-  80.5% {
-    transform: skewX(5deg);
-  }
-  28.2%,
-  56.4%,
-  84.6% {
-    transform: skewX(-4deg) scaleY(1.06);
-  }
-  90% {
-    transform: scale(1.3);
-  }
-}
-
-/* Nodes light up when the flame arrives, with a one-shot burst of light. */
-.proc-node {
-  background: color-mix(in oklab, var(--color-ember) calc(var(--lit) * 100%), var(--color-furnace));
-  color: color-mix(in oklab, var(--color-furnace) calc(var(--lit) * 100%), var(--color-ember-2));
-  box-shadow:
-    0 0 0 1px color-mix(in oklab, var(--color-ember) calc(var(--lit) * 100%), var(--color-ember-3)),
-    0 0 16px rgb(255 255 255 / calc(var(--lit) * 0.45));
-  transition:
-    background-color 0.5s ease,
-    color 0.5s ease,
-    box-shadow 0.5s ease;
-  transition-delay: var(--t);
-}
-.proc-burst {
-  opacity: 0;
-  background: #fff;
-}
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .proc-burst {
-    animation: proc-burst 0.9s var(--ease-expo) var(--t);
-    animation-play-state: var(--play);
-  }
-}
-@keyframes proc-burst {
+@keyframes ping {
   from {
     opacity: 0.7;
     transform: scale(1);
   }
   to {
     opacity: 0;
-    transform: scale(3.4);
-  }
-}
-
-/* Copy dims by color rather than opacity, so it stays readable before it lights up. */
-.proc-text,
-.proc-text-2 {
-  color: color-mix(in oklab, var(--color-ember) calc(var(--lit) * 100%), var(--color-ember-3));
-  transition: color 0.7s ease var(--t);
-}
-.proc-text-2 {
-  color: color-mix(in oklab, var(--color-ember-2) calc(var(--lit) * 100%), var(--color-ember-3));
-}
-.proc-tile {
-  opacity: calc(0.4 + 0.6 * var(--lit));
-  transform: translateY(calc((1 - var(--lit)) * 10px));
-  transition:
-    opacity 0.7s ease,
-    transform 0.9s var(--ease-expo),
-    box-shadow 0.5s ease;
-  transition-delay: var(--t), var(--t), 0s;
-}
-
-/* Pieces inside the visuals. Each takes its own --dl (delay) on top of the step's --t. */
-.proc-fade {
-  opacity: var(--lit);
-  transform: translateY(calc((1 - var(--lit)) * 8px));
-  transition:
-    opacity 0.6s ease,
-    transform 0.8s var(--ease-expo);
-  transition-delay: calc(var(--t) + var(--dl, 0ms));
-}
-.proc-grow {
-  transform: scaleX(var(--lit));
-  transform-origin: left center;
-  transition: transform 0.9s var(--ease-expo) calc(var(--t) + var(--dl, 0ms));
-}
-.proc-tick {
-  opacity: var(--lit);
-  transform: scale(calc(0.3 + 0.7 * var(--lit)));
-  transition:
-    opacity 0.3s ease,
-    transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
-  transition-delay: calc(var(--t) + var(--dl, 0ms));
-}
-.proc-stamp {
-  opacity: var(--lit);
-  transform: rotate(calc(var(--rot, 0deg) * var(--lit))) scale(calc(1.8 - 0.8 * var(--lit)));
-  transition:
-    opacity 0.25s ease,
-    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-  transition-delay: calc(var(--t) + var(--dl, 0ms));
-}
-.proc-sign {
-  stroke-dashoffset: calc((1 - var(--lit)) * 100);
-  transition: stroke-dashoffset 1.1s cubic-bezier(0.45, 0, 0.2, 1) calc(var(--t) + var(--dl, 0ms));
-}
-.proc-spin {
-  transform: rotate(calc((1 - var(--lit)) * -360deg));
-  transition: transform 1.2s var(--ease-expo) calc(var(--t) + var(--dl, 0ms));
-}
-.proc-ping {
-  opacity: 0;
-}
-/* The only repeating motion: a voice waveform and a live ping, each a few cycles long, then still. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .proc-wave {
-    animation: proc-wave calc(0.36s + var(--k) * 23ms) ease-in-out calc(var(--t) + 0.5s + var(--k) * 40ms) 10 alternate;
-    animation-play-state: var(--play);
-  }
-  .proc-ping {
-    animation: proc-ping 1.3s ease-out calc(var(--t) + 1.9s) 3;
-    animation-play-state: var(--play);
-  }
-}
-@keyframes proc-wave {
-  to {
-    transform: scaleY(0.28);
-  }
-}
-@keyframes proc-ping {
-  from {
-    opacity: 0.8;
-    transform: scale(1);
-  }
-  to {
-    opacity: 0;
     transform: scale(3);
   }
+}
+
+/*
+  Hero tab: a paper-coloured tab rising out of the bottom of the dark stage, with concave corners
+  (radial gradients) so it reads as one piece with the page below.
+*/
+.notch {
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  z-index: 20;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  width: 7.5rem;
+  height: 3.75rem;
+  padding-top: 0.75rem;
+  border-radius: 999px 999px 0 0;
+  background: var(--color-paper);
+}
+.notch::before,
+.notch::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.notch::before {
+  right: 100%;
+  background: radial-gradient(circle at 0 0, transparent 1.25rem, var(--color-paper) calc(1.25rem + 0.5px));
+}
+.notch::after {
+  left: 100%;
+  background: radial-gradient(circle at 100% 0, transparent 1.25rem, var(--color-paper) calc(1.25rem + 0.5px));
+}
+/* The circular "scroll to explore" ring turns only while hovered. */
+.notch-ring {
+  transition: rotate 1.2s var(--ease-expo);
+}
+.notch:hover .notch-ring {
+  rotate: 120deg;
+}
+
+/*
+  Hero wordmark, sticker outline: hollow letters in a thick, rounded white band. Live text, no SVG, no texture.
+  Two stacked copies of the word (WordmarkLetters.tsx):
+  - .wm-band: white letters wrapped in rings of white text-shadows, i.e. copies of the glyph nudged out in every
+    direction. Unlike -webkit-text-stroke (sharp, mitred corners only) this grows the letters evenly, so every
+    corner is rounded. The outer ring is dense with a hair of blur to smooth Chrome's pixel steps.
+  - .wm-hollow: the letters again, filled with the stage's own light, so the bodies read as hollow and only
+    the band shows. Each letter clips its own fill (a parent's background-clip: text skips children that
+    animate on their own layer). WordmarkLetters lines each letter's light up with the stage in one
+    stylesheet rule keyed by position, so no element carries inline styles. The bands of neighbouring letters merge into one outline.
+  Every size is in em, so the band scales with the letters. --i (the stagger order) comes from position.
+*/
+.wordmark-letters {
+  --wm-band: #fff;
+  display: grid;
+  justify-items: center;
+  font-size: min(14vw, 24svh);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  padding-block: 0.08em;
+}
+.wm-layer {
+  position: relative;
+  grid-area: 1 / 1;
+}
+.wm-layer > span {
+  display: inline-block;
+  transition: translate 0.6s var(--ease-expo);
+  transition-delay: calc(var(--i) * 45ms);
+}
+.wm-band > span {
+  color: var(--wm-band);
+  text-shadow:
+    0.0680em 0.0000em 0.0043em var(--wm-band),
+    0.0679em 0.0045em 0.0043em var(--wm-band),
+    0.0674em 0.0089em 0.0043em var(--wm-band),
+    0.0667em 0.0133em 0.0043em var(--wm-band),
+    0.0657em 0.0176em 0.0043em var(--wm-band),
+    0.0645em 0.0218em 0.0043em var(--wm-band),
+    0.0629em 0.0261em 0.0043em var(--wm-band),
+    0.0611em 0.0300em 0.0043em var(--wm-band),
+    0.0589em 0.0340em 0.0043em var(--wm-band),
+    0.0565em 0.0378em 0.0043em var(--wm-band),
+    0.0540em 0.0414em 0.0043em var(--wm-band),
+    0.0511em 0.0449em 0.0043em var(--wm-band),
+    0.0482em 0.0482em 0.0043em var(--wm-band),
+    0.0449em 0.0511em 0.0043em var(--wm-band),
+    0.0414em 0.0540em 0.0043em var(--wm-band),
+    0.0378em 0.0565em 0.0043em var(--wm-band),
+    0.0340em 0.0589em 0.0043em var(--wm-band),
+    0.0300em 0.0611em 0.0043em var(--wm-band),
+    0.0261em 0.0629em 0.0043em var(--wm-band),
+    0.0218em 0.0645em 0.0043em var(--wm-band),
+    0.0176em 0.0657em 0.0043em var(--wm-band),
+    0.0133em 0.0667em 0.0043em var(--wm-band),
+    0.0089em 0.0674em 0.0043em var(--wm-band),
+    0.0045em 0.0679em 0.0043em var(--wm-band),
+    0.0000em 0.0680em 0.0043em var(--wm-band),
+    -0.0045em 0.0679em 0.0043em var(--wm-band),
+    -0.0089em 0.0674em 0.0043em var(--wm-band),
+    -0.0133em 0.0667em 0.0043em var(--wm-band),
+    -0.0176em 0.0657em 0.0043em var(--wm-band),
+    -0.0218em 0.0645em 0.0043em var(--wm-band),
+    -0.0261em 0.0629em 0.0043em var(--wm-band),
+    -0.0300em 0.0611em 0.0043em var(--wm-band),
+    -0.0340em 0.0589em 0.0043em var(--wm-band),
+    -0.0378em 0.0565em 0.0043em var(--wm-band),
+    -0.0414em 0.0540em 0.0043em var(--wm-band),
+    -0.0449em 0.0511em 0.0043em var(--wm-band),
+    -0.0482em 0.0482em 0.0043em var(--wm-band),
+    -0.0511em 0.0449em 0.0043em var(--wm-band),
+    -0.0540em 0.0414em 0.0043em var(--wm-band),
+    -0.0565em 0.0378em 0.0043em var(--wm-band),
+    -0.0589em 0.0340em 0.0043em var(--wm-band),
+    -0.0611em 0.0300em 0.0043em var(--wm-band),
+    -0.0629em 0.0261em 0.0043em var(--wm-band),
+    -0.0645em 0.0218em 0.0043em var(--wm-band),
+    -0.0657em 0.0176em 0.0043em var(--wm-band),
+    -0.0667em 0.0133em 0.0043em var(--wm-band),
+    -0.0674em 0.0089em 0.0043em var(--wm-band),
+    -0.0679em 0.0045em 0.0043em var(--wm-band),
+    -0.0680em 0.0000em 0.0043em var(--wm-band),
+    -0.0679em -0.0045em 0.0043em var(--wm-band),
+    -0.0674em -0.0089em 0.0043em var(--wm-band),
+    -0.0667em -0.0133em 0.0043em var(--wm-band),
+    -0.0657em -0.0176em 0.0043em var(--wm-band),
+    -0.0645em -0.0218em 0.0043em var(--wm-band),
+    -0.0629em -0.0261em 0.0043em var(--wm-band),
+    -0.0611em -0.0300em 0.0043em var(--wm-band),
+    -0.0589em -0.0340em 0.0043em var(--wm-band),
+    -0.0565em -0.0378em 0.0043em var(--wm-band),
+    -0.0540em -0.0414em 0.0043em var(--wm-band),
+    -0.0511em -0.0449em 0.0043em var(--wm-band),
+    -0.0482em -0.0482em 0.0043em var(--wm-band),
+    -0.0449em -0.0511em 0.0043em var(--wm-band),
+    -0.0414em -0.0540em 0.0043em var(--wm-band),
+    -0.0378em -0.0565em 0.0043em var(--wm-band),
+    -0.0340em -0.0589em 0.0043em var(--wm-band),
+    -0.0300em -0.0611em 0.0043em var(--wm-band),
+    -0.0261em -0.0629em 0.0043em var(--wm-band),
+    -0.0218em -0.0645em 0.0043em var(--wm-band),
+    -0.0176em -0.0657em 0.0043em var(--wm-band),
+    -0.0133em -0.0667em 0.0043em var(--wm-band),
+    -0.0089em -0.0674em 0.0043em var(--wm-band),
+    -0.0045em -0.0679em 0.0043em var(--wm-band),
+    -0.0000em -0.0680em 0.0043em var(--wm-band),
+    0.0045em -0.0679em 0.0043em var(--wm-band),
+    0.0089em -0.0674em 0.0043em var(--wm-band),
+    0.0133em -0.0667em 0.0043em var(--wm-band),
+    0.0176em -0.0657em 0.0043em var(--wm-band),
+    0.0218em -0.0645em 0.0043em var(--wm-band),
+    0.0261em -0.0629em 0.0043em var(--wm-band),
+    0.0300em -0.0611em 0.0043em var(--wm-band),
+    0.0340em -0.0589em 0.0043em var(--wm-band),
+    0.0378em -0.0565em 0.0043em var(--wm-band),
+    0.0414em -0.0540em 0.0043em var(--wm-band),
+    0.0449em -0.0511em 0.0043em var(--wm-band),
+    0.0482em -0.0482em 0.0043em var(--wm-band),
+    0.0511em -0.0449em 0.0043em var(--wm-band),
+    0.0540em -0.0414em 0.0043em var(--wm-band),
+    0.0565em -0.0378em 0.0043em var(--wm-band),
+    0.0589em -0.0340em 0.0043em var(--wm-band),
+    0.0611em -0.0300em 0.0043em var(--wm-band),
+    0.0629em -0.0261em 0.0043em var(--wm-band),
+    0.0645em -0.0218em 0.0043em var(--wm-band),
+    0.0657em -0.0176em 0.0043em var(--wm-band),
+    0.0667em -0.0133em 0.0043em var(--wm-band),
+    0.0674em -0.0089em 0.0043em var(--wm-band),
+    0.0679em -0.0045em 0.0043em var(--wm-band),
+    0.0475em 0.0047em 0 var(--wm-band),
+    0.0455em 0.0137em 0 var(--wm-band),
+    0.0419em 0.0224em 0 var(--wm-band),
+    0.0368em 0.0302em 0 var(--wm-band),
+    0.0302em 0.0368em 0 var(--wm-band),
+    0.0224em 0.0419em 0 var(--wm-band),
+    0.0137em 0.0455em 0 var(--wm-band),
+    0.0047em 0.0475em 0 var(--wm-band),
+    -0.0047em 0.0475em 0 var(--wm-band),
+    -0.0137em 0.0455em 0 var(--wm-band),
+    -0.0224em 0.0419em 0 var(--wm-band),
+    -0.0302em 0.0368em 0 var(--wm-band),
+    -0.0368em 0.0302em 0 var(--wm-band),
+    -0.0419em 0.0224em 0 var(--wm-band),
+    -0.0455em 0.0137em 0 var(--wm-band),
+    -0.0475em 0.0047em 0 var(--wm-band),
+    -0.0475em -0.0047em 0 var(--wm-band),
+    -0.0455em -0.0137em 0 var(--wm-band),
+    -0.0419em -0.0224em 0 var(--wm-band),
+    -0.0368em -0.0302em 0 var(--wm-band),
+    -0.0302em -0.0368em 0 var(--wm-band),
+    -0.0224em -0.0419em 0 var(--wm-band),
+    -0.0137em -0.0455em 0 var(--wm-band),
+    -0.0047em -0.0475em 0 var(--wm-band),
+    0.0047em -0.0475em 0 var(--wm-band),
+    0.0137em -0.0455em 0 var(--wm-band),
+    0.0224em -0.0419em 0 var(--wm-band),
+    0.0302em -0.0368em 0 var(--wm-band),
+    0.0368em -0.0302em 0 var(--wm-band),
+    0.0419em -0.0224em 0 var(--wm-band),
+    0.0455em -0.0137em 0 var(--wm-band),
+    0.0475em -0.0047em 0 var(--wm-band),
+    0.0238em 0.0000em 0 var(--wm-band),
+    0.0220em 0.0091em 0 var(--wm-band),
+    0.0169em 0.0169em 0 var(--wm-band),
+    0.0091em 0.0220em 0 var(--wm-band),
+    0.0000em 0.0238em 0 var(--wm-band),
+    -0.0091em 0.0220em 0 var(--wm-band),
+    -0.0169em 0.0169em 0 var(--wm-band),
+    -0.0220em 0.0091em 0 var(--wm-band),
+    -0.0238em 0.0000em 0 var(--wm-band),
+    -0.0220em -0.0091em 0 var(--wm-band),
+    -0.0169em -0.0169em 0 var(--wm-band),
+    -0.0091em -0.0220em 0 var(--wm-band),
+    -0.0000em -0.0238em 0 var(--wm-band),
+    0.0091em -0.0220em 0 var(--wm-band),
+    0.0169em -0.0169em 0 var(--wm-band),
+    0.0220em -0.0091em 0 var(--wm-band);
+}
+.wm-hollow > span {
+  color: transparent;
+  background: var(--hero-light, var(--color-paper));
+  background-size: var(--sw, 100%) var(--sh, 100%);
+  background-position: var(--sx, 0) var(--sy, 0);
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.wordmark:hover .wm-layer > span {
+  translate: 0 -0.05em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wm-layer > span {
+    animation: letter-rise 1.4s var(--ease-expo) both;
+    animation-delay: calc(var(--i) * 80ms + 250ms);
+  }
+}
+@keyframes letter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.28em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.wm-layer > span:nth-child(1) {
+  --i: 0;
+}
+.wm-layer > span:nth-child(2) {
+  --i: 1;
+}
+.wm-layer > span:nth-child(3) {
+  --i: 2;
+}
+.wm-layer > span:nth-child(4) {
+  --i: 3;
+}
+.wm-layer > span:nth-child(5) {
+  --i: 4;
+}
+.wm-layer > span:nth-child(6) {
+  --i: 5;
+}
+
+/*
+  Hero headline: two type voices at very different sizes. Solid colours only.
+  - .hero-kicker: one line of small, wide, tracked Unbounded capitals. Sized on its own scale so it stays
+    legible on phones while the promise below scales up.
+  - .hero-amp: a large light-italic crimson Fraunces ampersand between the words, kept out of the line height.
+  - .hero-promise: the promise in huge light Fraunces italic, set well clear of the line above.
+  - .hero-swoosh: a peach brush stroke under "sell." that draws itself once on arrival.
+  - .hl: a solid peach highlighter band behind key words.
+*/
+.hero-title {
+  font-size: clamp(3.25rem, 1.2rem + 7vw, 8.5rem);
+}
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--font-wide);
+  font-size: clamp(0.95rem, 0.5rem + 1.35vw, 1.6rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+.hero-amp {
+  font-family: var(--font-display);
+  font-size: 2.6em;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 0;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-accent);
+  translate: 0 0.06em;
+}
+.hero-promise {
+  display: block;
+  margin-top: 0.3em;
+  font-size: 1.25em;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+}
+.hero-swoosh {
+  position: absolute;
+  left: -4%;
+  bottom: -0.1em;
+  width: 104%;
+  height: 0.24em;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-peach);
+  stroke-width: 0.075em;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.hero-swoosh path {
+  vector-effect: non-scaling-stroke;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-swoosh path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: swoosh-draw 0.9s var(--ease-expo) 1.1s forwards;
+  }
+}
+@keyframes swoosh-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.hl {
+  /* A hard-edged stripe (one solid colour between two hard stops, not a blend), so it reads as a marker. */
+  background: linear-gradient(transparent 60%, rgb(253 164 129 / 0.5) 60% 94%, transparent 94%);
+  color: var(--color-ink);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: 0.06em;
+}
+
+/*
+  About statement: hand-drawn maroon scribbles. Underlines sit just under the phrase, and the circle loops
+  around it. The stroke keeps one width however far the canvas stretches. They wipe in once, in reading
+  order, when the statement comes into view ([data-play] via ClientEffects).
+*/
+.scrib {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+.scribble {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: color-mix(in oklab, var(--color-crimson), var(--color-wine) 45%);
+  stroke-width: 0.065em;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scribble path {
+  vector-effect: non-scaling-stroke;
+}
+.scribble-underline {
+  left: -2%;
+  bottom: -0.16em;
+  width: 104%;
+  height: 0.26em;
+}
+.scribble-circle {
+  left: -0.55em;
+  top: -0.2em;
+  width: calc(100% + 1.15em);
+  height: calc(100% + 0.36em);
+}
+/*
+  Drawn in with a left-to-right wipe of the whole mark, not a dash animation: Chrome measures dashes in
+  screen space under non-scaling-stroke, so a stretched mark would only ever draw part of its length.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  .scribble {
+    clip-path: inset(-20% 100% -20% -5%);
+  }
+  /* --m is the phrase's place in the sentence, so the marks draw in reading order. */
+  [data-playing] .scribble {
+    animation: scribble-wipe 0.8s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    animation-delay: calc(var(--m, 0) * 0.45s + 0.3s);
+  }
+}
+@keyframes scribble-wipe {
+  to {
+    clip-path: inset(-20% -5% -20% -5%);
+  }
+}
+
+/*
+  Home services wheel (ServicesWheel.tsx). A tall track holds a pinned midnight panel; scrolling the track
+  turns a drum of project cards, rolling each service into the centre. JS writes only transform, opacity and
+  --dim per card, per frame, while the track is on screen. The text columns swap with a one-shot rise.
+*/
+.svc-wheel-track {
+  height: calc(100svh + 5 * 72svh);
+}
+/* Perspective lives in each card's transform (vanishing point at the drum centre), so no 3D context is needed. */
+.svc-drum {
+  overflow: hidden; /* phones: keep the outer rings out of the text above */
+}
+@media (min-width: 768px) {
+  .svc-drum {
+    overflow: visible;
+  }
+}
+.svc-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  width: min(100%, 36rem, 64svh);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--color-navy);
+  box-shadow: 0 30px 60px -28px rgb(0 0 0 / 0.7);
+  transform: translate(-50%, -50%);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+.svc-card:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+.svc-card-shade {
+  position: absolute;
+  inset: 0;
+  background: var(--color-midnight);
+  opacity: var(--dim, 0);
+}
+.svc-card-cap {
+  position: absolute;
+  inset-inline: 0.75rem;
+  bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  border-radius: 999px;
+  background: rgb(24 26 47 / 0.78);
+  color: #fff;
+}
+.svc-tracked {
+  font-family: var(--font-wide);
+  font-size: 0.6875rem;
+  line-height: 2;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+.svc-num {
+  font-family: var(--font-wide);
+  font-size: clamp(3rem, 1.6rem + 5vw, 7.5rem);
+  font-weight: 200;
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  color: rgb(255 255 255 / 0.78);
+}
+.svc-title {
+  max-width: 12ch;
+  font-family: var(--font-wide);
+  font-size: clamp(1.35rem, 0.7rem + 1.35vw, 1.95rem);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.svc-tagline {
+  font-family: var(--font-wide);
+  font-size: 0.8125rem;
+  line-height: 2.6;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.78);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .svc-swap {
+    animation: svc-swap 0.7s var(--ease-expo) both;
+  }
+}
+@keyframes svc-swap {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+/* Proof fan: tilted cards that straighten as they are revealed, and lift on hover. */
+.fan > li {
+  rotate: var(--r, 0deg);
+  transition:
+    rotate 0.8s var(--ease-expo),
+    translate 0.8s var(--ease-expo);
+}
+@media (min-width: 1024px) {
+  .fan > li + li {
+    margin-left: -1.25rem;
+  }
+  .fan > li:nth-child(even) {
+    translate: 0 1.5rem;
+  }
+  .fan > li:hover {
+    rotate: 0deg;
+    translate: 0 -0.75rem;
+    z-index: 10;
+  }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .fan:not([data-in]) > li {
+    rotate: 0deg;
+    translate: 0 2.5rem;
+  }
+  .fan > li {
+    transition-delay: calc(var(--i) * 70ms);
+  }
+}
+
+/*
+  Stacking cards: each card sticks a little lower than the one before, so they pile up as you scroll.
+  Pure CSS. Where scroll-driven animations exist, a card sinks back slightly as the next one covers it.
+*/
+.stack-card {
+  position: sticky;
+  top: calc(6rem + var(--i) * 1.5rem);
+  transform-origin: 50% 0;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stack-card:not(:last-child) {
+      animation: stack-sink linear both;
+      animation-timeline: view();
+      animation-range: exit-crossing 0% exit-crossing 100%;
+    }
+  }
+}
+@keyframes stack-sink {
+  to {
+    transform: scale(0.94);
+    opacity: 0.55;
+  }
+}
+
+/*
+  Work coverflow: a scroll-snapping rail whose cards turn toward the centre as they scroll across it.
+  Driven by the rail's own scroll position (no JS). Browsers without scroll timelines get a flat rail.
+*/
+.coverflow {
+  perspective: 1400px;
+  --card: min(84vw, 42rem);
+  padding-inline: max(1rem, calc((100% - var(--card)) / 2));
+  scroll-padding-inline: max(1rem, calc((100% - var(--card)) / 2));
+}
+.coverflow > li {
+  width: var(--card);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .coverflow > li > figure {
+      animation: coverflow linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+@keyframes coverflow {
+  0% {
+    transform: rotateY(32deg) scale(0.82);
+    opacity: 0.45;
+  }
+  42%,
+  58% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: rotateY(-32deg) scale(0.82);
+    opacity: 0.45;
+  }
+}
+
+/* Logo-style marquee of the stack. Runs only while on screen ([data-anim]) and stops on hover. */
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/*
+  Services index: on hover a name thickens from the thin title cut along Fraunces' weight axis.
+  Runs only while hovered.
+*/
+.svc-name {
+  transition:
+    font-weight 0.7s var(--ease-expo),
+    translate 0.5s var(--ease-expo);
+}
+.svc-row:is(:hover, :focus-visible) .svc-name {
+  font-weight: 480;
+}
+
+/* Services index: a thumbnail that swings in beside the hovered row (wide screens only). */
+.svc-thumb {
+  opacity: 0;
+  transform: translateY(-50%) rotate(-6deg) scale(0.7);
+  transition:
+    opacity 0.35s ease,
+    transform 0.6s var(--ease-expo);
+}
+.svc-row:is(:hover, :focus-visible) .svc-thumb {
+  opacity: 1;
+  transform: translateY(-50%) rotate(-3deg) scale(1);
 }
 
 /*
@@ -946,5 +1399,30 @@ html:has(.lead-dialog[open]) {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+/*
+  Seamless scroll: every section after the first eases up out of the page as it enters the viewport.
+  Driven by the scroll position itself (a view timeline), so there is no JavaScript, it runs on the
+  compositor, and scrolling back reverses it. Browsers without scroll timelines show sections as normal.
+*/
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    #main > section:not(:first-child) {
+      animation: section-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+@keyframes section-in {
+  from {
+    opacity: 0.15;
+    translate: 0 56px;
+  }
+  to {
+    opacity: 1;
+    translate: none;
   }
 }

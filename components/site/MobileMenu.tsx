@@ -49,13 +49,13 @@ export default function MobileMenu({ nav, services }: { nav: Item[]; services: I
           <div
             id="mobile-menu"
             hidden={!open}
-            className="fixed inset-x-3 top-[4.75rem] bottom-3 z-40 overflow-y-auto rounded-card border border-line bg-paper p-6 shadow-2xl sm:inset-x-5 sm:top-[5.75rem] lg:hidden"
+            className="fixed inset-x-3 top-[4.75rem] bottom-3 z-40 overflow-y-auto glass-strong rounded-card bg-paper/80 p-6 sm:inset-x-5 sm:top-[5.75rem] lg:hidden"
           >
             <nav aria-label="Mobile">
               <ul className="space-y-1">
                 {nav.map((item, i) => (
                   <li key={item.href} className={cn(open && "rise")} style={{ "--d": i } as React.CSSProperties}>
-                    <Link href={item.href} className="block py-1.5 text-4xl font-medium tracking-[-0.04em]">
+                    <Link href={item.href} className="font-display block py-1.5 text-4xl font-light tracking-[-0.02em]">
                       {item.label}
                     </Link>
                   </li>

@@ -2,15 +2,19 @@ import Link from "next/link";
 import { nav, site } from "@/lib/site";
 import { services } from "@/lib/services";
 import { Mark } from "@/components/brand/Mark";
+import { Availability } from "@/components/ui/Button";
 
 export default function Footer() {
   return (
-    <footer className="container-x pb-10 pt-20 text-sm">
+    <footer className="container-x relative isolate pb-10 pt-24 text-sm md:pt-32">
+      {/* the sunrise sets behind the footer */}
+      <div aria-hidden className="wash absolute inset-x-0 bottom-0 -z-10 h-64 opacity-70" />
       <div className="grid gap-12 md:grid-cols-12">
         <div className="md:col-span-4">
           <Link href="/" className="inline-flex items-center gap-2.5">
             <Mark className="h-7" />
-            <span className="text-base font-semibold tracking-[-0.02em]">{site.name}</span>
+            <span className="display-wide text-xl leading-none tracking-[-0.04em]">{site.short.toLowerCase()}</span>
+            <span className="t-label mt-1 text-ink-3">Web Media</span>
           </Link>
           <p className="mt-4 max-w-xs text-ink-2">
             Websites and software for growing businesses. Formerly {site.formerly}.
@@ -18,10 +22,11 @@ export default function Footer() {
           <a href={`mailto:${site.email}`} className="mt-6 inline-block text-ink underline-offset-4 hover:underline">
             {site.email}
           </a>
+          <Availability className="mt-8" />
         </div>
 
         <nav aria-label="Services" className="md:col-span-3">
-          <p className="text-ink-3">Services</p>
+          <p className="t-label text-ink-3">Services</p>
           <ul className="mt-4 space-y-2.5">
             {services.map((s) => (
               <li key={s.slug}>
@@ -34,7 +39,7 @@ export default function Footer() {
         </nav>
 
         <nav aria-label="Studio" className="md:col-span-2">
-          <p className="text-ink-3">Studio</p>
+          <p className="t-label text-ink-3">Studio</p>
           <ul className="mt-4 space-y-2.5">
             {nav
               .filter((n) => n.label !== "Services")
@@ -54,7 +59,7 @@ export default function Footer() {
         </nav>
 
         <nav aria-label="Social" className="md:col-span-3">
-          <p className="text-ink-3">Follow</p>
+          <p className="t-label text-ink-3">Follow</p>
           <ul className="mt-4 space-y-2.5">
             {site.socials.map((s) => (
               <li key={s.href}>

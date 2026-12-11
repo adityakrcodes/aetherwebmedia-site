@@ -97,7 +97,7 @@ export default function LeadDialog() {
         className="mt-8"
         header={
           <div className={cn(canSwitch ? "pr-28" : "pr-12")}>
-            <h2 id={titleId} className="text-[clamp(1.9rem,4.5vw,2.75rem)] font-medium leading-[1] tracking-[-0.045em]">
+            <h2 id={titleId} className="font-display text-[clamp(1.9rem,4.5vw,2.75rem)] font-light leading-[1.02] tracking-[-0.025em]">
               {ready?.title ?? leadForm.title}
             </h2>
             <p className="mt-4 max-w-md leading-relaxed text-ember-2">{ready?.subtitle ?? leadForm.description}</p>
@@ -114,7 +114,7 @@ export default function LeadDialog() {
       onPointerDown={(e) => (downOutside.current = outside(e))}
       onClick={(e) => downOutside.current && outside(e) && close()}
       className={cn(
-        "lead-dialog m-auto w-[min(44rem,calc(100%-1rem))] overscroll-contain rounded-stage bg-furnace p-0 text-ember ring-1 ring-inset ring-ember-line backdrop:bg-black/70",
+        "lead-dialog m-auto w-[min(44rem,calc(100%-1rem))] overscroll-contain rounded-stage bg-paper/85 p-0 text-ink glass-strong backdrop:bg-[rgb(24_26_47/0.22)] backdrop:backdrop-blur-md",
         // The chat scrolls inside itself, so it gets a fixed height; the classic form scrolls the dialog.
         showChat || config.status === "loading"
           ? "h-[min(46rem,calc(var(--vvh,100dvh)-1rem))] max-h-none overflow-hidden"
@@ -161,7 +161,7 @@ function CloseButton({ onClick }: { onClick: () => void }) {
       type="button"
       aria-label="Close"
       onClick={onClick}
-      className="grid size-11 place-items-center rounded-full text-ember-2 ring-1 ring-inset ring-ember-line transition-colors hover:bg-white/8 hover:text-ember"
+      className="grid size-11 place-items-center rounded-full text-ember-2 ring-1 ring-inset ring-ember-line transition-colors hover:bg-ink/5 hover:text-ember"
     >
       <IconX size={18} stroke={1.75} />
     </button>
