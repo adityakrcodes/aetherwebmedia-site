@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
 };
 
-const application = `mailto:${site.email}?subject=${encodeURIComponent(`Application for ${title}`)}`;
+const application = `mailto:${site.careersEmail}?subject=${encodeURIComponent(`Application for ${title}`)}`;
 
 const responsibilities = [
   "Research potential clients and identify new business opportunities.",
@@ -116,7 +116,7 @@ export default function InternshipPage() {
             <section>
               <h2 className="t-h3 mb-4 text-ink">How to apply</h2>
               <p>
-                Email <a href={application} className="font-bold text-accent underline underline-offset-4">{site.email}</a> by{" "}
+                Email <a href={application} className="font-bold text-accent underline underline-offset-4">{site.careersEmail}</a> by{" "}
                 <Deadline />. Tell us why you’re interested in the sales internship and when you can start.
               </p>
             </section>
