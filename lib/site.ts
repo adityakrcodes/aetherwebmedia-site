@@ -4,6 +4,7 @@ export const site = {
   formerly: "AKC Web Media",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://aetherwebmedia.com",
   email: "info@aetherwebmedia.com",
+  careersEmail: "careers@aetherwebmedia.com",
   description:
     "Aether Web Media designs and engineers fast websites, SaaS products and custom software for growing businesses. Built to load fast, rank and convert.",
   gaId: "G-DGM9KZVHR6",
@@ -34,4 +35,5 @@ export const nav = [
   { label: "Work", href: "/#work" },
   { label: "Process", href: "/#process" },
   { label: "FAQ", href: "/#faq" },
+  { label: "Careers", href: "/careers" },
 ] as const;
