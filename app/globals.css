@@ -248,6 +248,15 @@
       linear-gradient(180deg, #fae3da 0%, #f6e6e4 40%, #f4eeee 74%, var(--color-paper) 100%);
     background: var(--grain), var(--hero-light);
   }
+  /* Fade the grain and colour layers together behind the careers content. */
+  .careers-hero::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(to bottom, transparent, var(--color-paper) 95%);
+  }
   /* The closing stage: the same light, rising out of the page and settling back into it at both edges. */
   .aurora-stage-cta {
     background:
