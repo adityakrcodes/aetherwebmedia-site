@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { IconArrowLeft, IconArrowUpRight } from "@tabler/icons-react";
+import { IconArrowDown, IconArrowLeft } from "@tabler/icons-react";
 import { opening } from "@/lib/opening";
 import { Deadline, RoleFacts } from "../opening";
 import { site } from "@/lib/site";
+import ApplyForm from "./ApplyForm";
 
 const title = opening.title;
 const description =
@@ -63,10 +64,10 @@ export default function InternshipPage() {
               ))}
             </dl>
             <a
-              href={application}
+              href="#apply"
               className="t-label mt-7 flex min-h-12 items-center justify-center gap-3 rounded-full bg-peach text-midnight transition-colors hover:bg-white"
             >
-              Apply by email <IconArrowUpRight aria-hidden size={18} />
+              Apply now <IconArrowDown aria-hidden size={18} />
             </a>
           </aside>
 
@@ -113,12 +114,14 @@ export default function InternshipPage() {
                 teams as we build products that load quickly, rank well and turn visitors into customers.
               </p>
             </section>
-            <section>
-              <h2 className="t-h3 mb-4 text-ink">How to apply</h2>
-              <p>
-                Email <a href={application} className="font-bold text-accent underline underline-offset-4">{site.careersEmail}</a> by{" "}
-                <Deadline />. Tell us why you’re interested in the sales internship and when you can start.
+            <section id="apply" className="scroll-mt-24">
+              <h2 className="t-h3 mb-4 text-ink">Apply</h2>
+              <p className="mb-8">
+                Apply by <Deadline />. It takes about ten minutes. Have your CV ready as a PDF or Word file.
+                Trouble with the form? Email{" "}
+                <a href={application} className="font-bold text-accent underline underline-offset-4">{site.careersEmail}</a>.
               </p>
+              <ApplyForm />
             </section>
           </div>
         </div>
