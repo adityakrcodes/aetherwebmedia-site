@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { IconAlertCircle, IconCheck } from "@tabler/icons-react";
 import { leadForm, site } from "@/lib/site";
+import { leadPage, trackLead } from "@/lib/track";
 import { cn } from "@/lib/utils";
 
 type Status = "idle" | "sending" | "sent";
@@ -76,16 +77,13 @@ export default function LeadForm({
           ...(budget && { budget }),
           ...(services.length > 0 && { services }),
           _hp: text("_hp"),
-          _page: location.href,
+          _page: leadPage(),
         }),
       });
 
       if (res.ok) {
         setStatus("sent");
-        (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag?.("event", "generate_lead", {
-          form: "lead-form",
-          services: services.join(", "),
-        });
+        trackLead("lead-form", services);
         return;
       }
 
@@ -237,7 +235,13 @@ export default function LeadForm({
             >
               {status === "sending" ? "Sending…" : leadForm.submitLabel}
             </button>
-            <p className="text-sm text-ember-3">We reply within 24 hours.</p>
+            <p className="text-sm text-ember-3">
+              We reply within 24 hours.{" "}
+              {/* A new tab, so a half-filled form isn't lost. */}
+              <a href="/privacy-policy" target="_blank" className="underline underline-offset-4 hover:text-ember">
+                Privacy policy
+              </a>
+            </p>
           </div>
           {/* Always rendered, so screen readers announce what is put in it. */}
           <p role="alert" className="mt-4 flex items-start gap-2 text-sm text-ember empty:mt-0">

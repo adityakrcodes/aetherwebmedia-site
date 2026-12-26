@@ -8,6 +8,8 @@ export const site = {
   description:
     "Aether Web Media designs and engineers fast websites, SaaS products and custom software for growing businesses. Built to load fast, rank and convert.",
   gaId: "G-DGM9KZVHR6",
+  /** Meta Pixel ID from Events Manager. The pixel stays off while this is empty. */
+  metaPixelId: "" as string,
   socials: [
     { label: "X", href: "https://x.com/aetherwebmedia" },
     { label: "Instagram", href: "https://instagram.com/aetherwebmedia" },

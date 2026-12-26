@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { IconAlertCircle, IconCheck } from "@tabler/icons-react";
 import { site } from "@/lib/site";
+import { trackApplication } from "@/lib/track";
 import { cn } from "@/lib/utils";
 
 const url = "https://workspace.aetherwebmedia.com/api/public/hiring-forms/business-development-intern";
@@ -115,7 +116,7 @@ export default function ApplyForm() {
       const res = await fetch(url, { method: "POST", body: data });
       if (res.ok) {
         setStatus("sent");
-        (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag?.("event", "generate_lead", { form: "internship-application" });
+        trackApplication("internship-application");
         return;
       }
 

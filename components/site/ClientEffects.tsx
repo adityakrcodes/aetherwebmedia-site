@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { rememberAdClick } from "@/lib/track";
 
 /** Sets `data-<flag>` on every element matching `selector` the first time it enters the viewport. Returns a cleanup. */
 function onceInView(selector: string, flag: string, options: IntersectionObserverInit) {
@@ -26,9 +27,12 @@ function onceInView(selector: string, flag: string, options: IntersectionObserve
  * - any element with `data-reveal` fades up when it scrolls into view
  * - any element with `data-play` gets `data-playing` once it is well in view, to start a one-shot CSS sequence
  * - any element with `data-anim` only runs its CSS animations while it is on screen
+ * - the ad a visitor arrived from is remembered for the enquiry form
  */
 export default function ClientEffects() {
   const pathname = usePathname();
+
+  useEffect(rememberAdClick, []);
 
   useEffect(() => {
     const reveal = onceInView("[data-reveal]", "in", { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });

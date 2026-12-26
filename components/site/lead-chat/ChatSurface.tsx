@@ -6,6 +6,7 @@ import LeadChat from "./LeadChat";
 import { useAgenticForm } from "./useAgenticForm";
 import { loadLeadConfig, submitLead, type LeadChatConfig } from "@/lib/lead-chat/config";
 import type { LeadData } from "@/lib/lead-chat/fields";
+import { trackLead } from "@/lib/track";
 
 /** Shared by the enquiry modal (LeadDialog) and the inline form at the end of each page (LeadInline). */
 
@@ -73,10 +74,7 @@ export function ChatSurface({
       const outcome = await submitLead(config, data);
       if (outcome.ok) {
         const services = Object.values(data).find((value): value is string[] => Array.isArray(value));
-        (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag?.("event", "generate_lead", {
-          form: "lead-chat",
-          services: services?.join(", ") ?? "",
-        });
+        trackLead("lead-chat", services ?? []);
       }
       return outcome;
     },

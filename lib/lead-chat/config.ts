@@ -1,4 +1,5 @@
 import { leadForm } from "@/lib/site";
+import { leadPage } from "@/lib/track";
 import type { FieldType, LeadData, LeadField, LeadOption } from "./fields";
 
 /**
@@ -127,7 +128,7 @@ export async function submitLead(config: LeadChatConfig, data: LeadData): Promis
   const res = await fetch(config.leadsUrl, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ slug: config.slug, data, source: "agentic", _page: location.href }),
+    body: JSON.stringify({ slug: config.slug, data, source: "agentic", _page: leadPage() }),
   });
   if (res.ok) return { ok: true };
   if (res.status === 429) return { ok: false, message: "Too many submissions from here. Try again in a few minutes." };

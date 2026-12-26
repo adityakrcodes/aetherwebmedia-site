@@ -33,6 +33,8 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-1.5">
+          {/* Phones get a compact one without the disc: the header is the only CTA in view for most of the page. */}
+          <StartProject className="h-11 px-4 text-[0.6rem] tracking-[0.06em] max-[22rem]:hidden sm:hidden [&_.cta-disc]:hidden" />
           <StartProject className="hidden h-11 text-sm sm:inline-flex" />
           <MobileMenu
             nav={nav.map(({ label, href }) => ({ label, href }))}
